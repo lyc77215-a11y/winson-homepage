@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
     monogram: "WINSON · 李蕴成",
     headline: "让复杂的世界，<br><span>井然有序地运转。</span>",
     subtitle:
-      "一名独立软件创造者，将近千人规模的繁杂业务，亲手打磨成清晰、可靠、顺手的数字产品。",
+      "你好，欢迎来到这个网站，我热衷于将繁杂的业务，亲手打磨成清晰、可靠、顺手的数字产品。",
     primaryBtn: {
       label: "浏览作品案例 ↓",
       href: "#apps"
