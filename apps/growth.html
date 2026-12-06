@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>员工成长助手 — 入职、转正提醒与每日考核平台案例展示 | Winson 作品</title>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+  <style>
+    :root {
+      --bg: #06070d;
+      --panel: rgba(18, 20, 30, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --amber: #f59e0b;
+      --green: #34d399;
+      --blue: #38bdf8;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.13), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 11, 18, 0.84);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 4vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .back-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .app-icon-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .showcase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 980px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .showcase-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px clamp(16px, 4vw, 40px) 64px;
+    }
+    .case-banner {
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(18, 20, 30, 0.86) 60%);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .case-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .case-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .case-desc {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #cbd5e1;
+      max-width: 740px;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .case-tag {
+      padding: 5px 12px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .module-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 980px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .mod-tab {
+      padding: 8px 18px;
+      border-radius: 980px;
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mod-tab:hover { color: #fff; }
+    .mod-tab.is-active {
+      background: var(--amber);
+      color: #05070e;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 20px;
+    }
+    .panel {
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+    .panel-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+    .panel-sub { font-size: 13px; color: var(--sub); margin-bottom: 20px; }
+    .cron-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .cron-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+    }
+    .cron-t { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--amber); }
+    .cron-n { font-size: 13.5px; font-weight: 600; margin: 4px 0 2px; }
+    .cron-s { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
+    .wecom-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .wecom-mock {
+      border-radius: 18px;
+      background: #111624;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 18px 20px;
+    }
+    .wecom-mock.is-hr {
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+    .wecom-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--blue);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wecom-mock.is-hr .wecom-head {
+      color: var(--amber);
+    }
+    .wecom-title { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; }
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12.5px;
+      margin-bottom: 7px;
+    }
+    .log-feed {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 12.5px;
+      color: #a7f3d0;
+      line-height: 1.6;
+    }
+    @media (max-width: 860px) {
+      .grid-2, .cron-grid { grid-template-columns: 1fr; }
+      .module-switcher { border-radius: 18px; }
+    }
+    @media (max-width: 580px) {
+      .app-brand span:last-child { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar">
+    <a href="../index.html#apps" class="back-pill">← 返回 Winson 主页</a>
+    <div class="app-brand">
+      <span class="app-icon-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </span>
+      <span>员工成长助手 · 入职、转正提醒与考核平台</span>
+    </div>
+    <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
+  </header>
+  <main class="container">
+    <section class="case-banner">
+      <div>
+        <div class="case-kicker">CASE STUDY · 案例概览</div>
+        <h1 class="case-title">企业微信入职建档、转正双向提醒、每日考核与日报调度</h1>
+        <p class="case-desc">
+          围绕人事与团队管理中“入职资料难催收、试用期转正节点易遗漏、每日培训难闭环、晚间日报汇总耗时”四大痛点，基于 Node.js 定时调度引擎与企业微信深度集成打造全链路助手。切换下方标签可预览各模块的自动流程与推送卡片示例。
+        </p>
+      </div>
+      <div class="case-tags">
+        <span class="case-tag">转正双向提醒</span>
+        <span class="case-tag">Node.js 定时调度</span>
+        <span class="case-tag">企业微信集成</span>
+      </div>
+    </section>
+    <div class="module-switcher" id="mod-tabs">
+      <button type="button" class="mod-tab is-active" data-mod="probation">转正到期双向提醒</button>
+      <button type="button" class="mod-tab" data-mod="exam">09:00 每日考核</button>
+      <button type="button" class="mod-tab" data-mod="onboard">新员工入职归档</button>
+      <button type="button" class="mod-tab" data-mod="daily">晚间日报与调度</button>
+    </div>
+    <div class="grid-2" id="stage-body"></div>
+  </main>
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.Lenis === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        new window.Lenis({ autoRaf: true, duration: 1.1 });
+      }
+      const MODULES = {
+        probation: {
+          leftTitle: '试用期转正节点自动追踪与双向提醒',
+          leftSub: '入职建档时自动计算转正日期，到期前分阶段同步提醒员工本人与 HR 负责人，彻底避免超期漏办',
+          cards: [
+            { t: '转正前 30 天', n: 'HR 预警清单推送', s: '提前汇总下月待转正人员名单，便于 HR 提前安排面谈与评估' },
+            { t: '转正前 15 天', n: '提醒员工准备转正材料', s: '自动推送转正述职模板与考核入口至员工个人企业微信' },
+            { t: '转正前 7 天', n: '员工 & HR 双向跟进', s: '未提交申请自动再次提醒员工，并同步进度给 HR 与直属主管' },
+            { t: '到期日 09:00', n: '转正结果归档确认', s: '提醒 HR 核对转正审批、薪资调档与正式员工档案更新' }
+          ],
+          cardsRight: [
+            {
+              isHr: false,
+              badge: '企业微信推送 · 发给员工本人',
+              title: '【转正温馨提醒】距离您的试用期满还有 15 天',
+              rows: [
+                ['员工姓名 / 岗位', '林*雯 · 市场咨询师'],
+                ['预计转正日期', '2026-12-21（剩余 15 天）'],
+                ['待办事项', '提交试用期工作总结与转正申请']
+              ]
+            },
+            {
+              isHr: true,
+              badge: '企业微信推送 · 发给 HR 负责人',
+              title: '【HR 转正待办预警】本月有 3 位员工即将期满',
+              rows: [
+                ['15 天内到期', '林*雯（咨询部）、陈*明（总院护理）'],
+                ['7 天内到期', '黄*婷（东区前台）— 待主管评语'],
+                ['建议动作', '发起转正面谈评估并同步薪资调档']
+              ]
+            }
+          ],
+          log: '展示说明：系统每天自动巡检人事花名册中的入职日期与试用期时长，在关键时间节点双向触达员工本人与 HR，防止合规风险与转正遗漏。'
+        },
+        exam: {
+          leftTitle: '每日 09:00 业务考核自动化流水线',
+          leftSub: '定时抽题派发、提交即刻判分、部门成绩单实时同步对应主管',
+          cards: [
+            { t: '08:55 CRON', n: '题库组卷预热', s: '按岗位序列拉取当日考核题目' },
+            { t: '09:00 CRON', n: '企业微信准时派卷', s: '全员卡片触达，支持手机秒答' },
+            { t: '09:30 CRON', n: '未交卷温馨提醒', s: '自动识别未完成名单定向提醒' },
+            { t: '10:00 CRON', n: '主管成绩单汇总推送', s: '平均分、满分榜与薄弱题统计' }
+          ],
+          cardsRight: [
+            {
+              isHr: false,
+              badge: '企业微信机器人 · 主管通知卡片示例',
+              title: '【每日考核战报】市场咨询一部（100% 已完成）',
+              rows: [
+                ['团队平均得分', '94.5 分'],
+                ['满分人员', '林*雯、郑*琪、周*宁 等 8 人'],
+                ['重点巩固知识点', '正畸分期方案沟通规范']
+              ]
+            }
+          ],
+          log: '展示说明：实际运行中，系统每日 09:00 准时触发派卷与自动判分，并将汇总战报定向推送至各部门主管。'
+        },
+        onboard: {
+          leftTitle: '新员工入职跟进与资料归档闭环',
+          leftSub: '入职首日自动触发指引，证件与合同资料收集进度一目了然，同时自动写入转正提醒日历',
+          cards: [
+            { t: 'DAY 1 · 09:30', n: '欢迎卡与资料清单下发', s: '自动发送入职填写入口' },
+            { t: 'AUTO ARCHIVE', n: '结构化人事建档', s: '资料自动分类归档并生成转正节点' },
+            { t: 'DAY 3 · 10:00', n: '试用期制度学习跟进', s: '定向推送岗位必读手册' },
+            { t: 'DAY 7 · 17:00', n: '首周融入度回访推送', s: '反馈同步导师与人事负责人' }
+          ],
+          cardsRight: [
+            {
+              isHr: false,
+              badge: '企业微信机器人 · 入职建档回执示例',
+              title: '【新员工归档完成】本周新增 5 人资料已齐全',
+              rows: [
+                ['身份与资质证件核验', '5 / 5 已归档'],
+                ['电子制度签收确认', '5 / 5 已完成'],
+                ['转正提醒计划', '已自动排入 3 个月试用期提醒队列']
+              ]
+            }
+          ],
+          log: '展示说明：新员工提交资料后自动结构化归档并联动转正排期，告别人工在群里反复催收照片与表格。'
+        },
+        daily: {
+          leftTitle: '晚间日报汇总与全天候定时调度',
+          leftSub: '多项定时任务覆盖早中晚全周期，稳定运行零遗漏',
+          cards: [
+            { t: '18:00 CRON', n: '下班前日报填写提醒', s: '按部门模板轻量化填报' },
+            { t: '20:30 CRON', n: '部门日报聚合摘要', s: '自动汇总当日核心业务进展' },
+            { t: '21:00 CRON', n: '管理层晚间简报推送', s: '跨部门数据一屏掌握' },
+            { t: '02:00 CRON', n: '数据库增量备份与巡检', s: '每日凌晨自动归档校验' }
+          ],
+          cardsRight: [
+            {
+              isHr: false,
+              badge: '调度中心 · 定时任务架构示例',
+              title: '【全天日报汇总】各部门今日业务日志已归档',
+              rows: [
+                ['今日日报按时提交率', '98.8%'],
+                ['定时调度任务健康度', '全部绿灯运行'],
+                ['本地数据库备份状态', '已完成增量快照']
+              ]
+            }
+          ],
+          log: '展示说明：全部定时调度任务按日历规则自动运行，涵盖转正巡检、考评下发与日报汇总，异常实时告警。'
+        }
+      };
+      let curMod = 'probation';
+      const stageBody = document.getElementById('stage-body');
+      function render() {
+        const m = MODULES[curMod];
+        stageBody.innerHTML = `
+          <div class="panel">
+            <div class="panel-title">${m.leftTitle}</div>
+            <div class="panel-sub">${m.leftSub}</div>
+            <div class="cron-grid">
+              ${m.cards
+                .map(
+                  (c) => `
+                <div class="cron-card">
+                  <div class="cron-t">${c.t}</div>
+                  <div class="cron-n">${c.n}</div>
+                  <div class="cron-s">${c.s}</div>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="panel">
+            <div class="wecom-stack">
+              ${m.cardsRight
+                .map(
+                  (card) => `
+                <div class="wecom-mock ${card.isHr ? 'is-hr' : ''}">
+                  <div class="wecom-head">
+                    <span>${card.badge}</span>
+                    <span>示例卡片</span>
+                  </div>
+                  <div class="wecom-title">${card.title}</div>
+                  ${card.rows
+                    .map(
+                      (r) => `
+                    <div class="score-row">
+                      <span style="color:var(--sub);">${r[0]}</span>
+                      <strong style="text-align:right;">${r[1]}</strong>
+                    </div>`
+                    )
+                    .join('')}
+                </div>`
+                )
+                .join('')}
+            </div>
+            <div class="log-feed">${m.log}</div>
+          </div>
+        `;
+      }
+      document.getElementById('mod-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.mod-tab');
+        if (!btn) return;
+        curMod = btn.getAttribute('data-mod');
+        document.querySelectorAll('.mod-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+      render();
+    });
+  </script>
+</body>
+</html>
