@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>薪资核算系统 — 口腔集团千人全自动算薪案例展示 | Winson 作品</title>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+  <style>
+    :root {
+      --bg: #05070e;
+      --panel: rgba(16, 20, 32, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.14), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 11, 20, 0.84);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 4vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .back-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .app-icon-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #0ea5e9, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .showcase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 980px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .showcase-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px clamp(16px, 4vw, 40px) 64px;
+    }
+
+    .case-banner {
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(16, 20, 32, 0.85) 60%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .case-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .case-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .case-desc {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #cbd5e1;
+      max-width: 760px;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .case-tag {
+      padding: 5px 12px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .kpi-lbl { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 11.5px; color: var(--green); margin-top: 6px; }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel-box {
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 980px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .tab-btn.is-active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+    }
+    .emp-list { display: flex; flex-direction: column; gap: 8px; }
+    .emp-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .emp-row:hover { background: rgba(255, 255, 255, 0.06); }
+    .emp-row.is-selected {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .emp-name { font-weight: 700; font-size: 13.5px; }
+    .emp-role { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+    .emp-clinic { font-size: 12.5px; color: #cbd5e1; }
+    .emp-net { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; font-weight: 700; color: #e0f2fe; }
+    .badge-ok {
+      padding: 3px 10px; border-radius: 980px; font-size: 11px; font-weight: 600;
+      background: rgba(52, 211, 153, 0.15); color: var(--green);
+    }
+
+    .inspector-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .inspector-sub { font-size: 12.5px; color: var(--sub); margin-bottom: 18px; }
+    .source-card {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .src-name { font-size: 12.5px; color: var(--sub); }
+    .src-val { font-family: ui-monospace, monospace; font-size: 13.5px; font-weight: 700; text-align: right; }
+    .rule-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+
+    @media (max-width: 920px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .emp-row { grid-template-columns: 1fr auto; }
+      .emp-clinic, .emp-net { display: none; }
+      .app-brand span:last-child { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar">
+    <a href="../index.html#apps" class="back-pill">← 返回 Winson 主页</a>
+    <div class="app-brand">
+      <span class="app-icon-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+      </span>
+      <span>薪资核算系统 · 口腔集团千人薪资核算平台</span>
+    </div>
+    <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
+  </header>
+
+  <main class="container">
+    <section class="case-banner">
+      <div>
+        <div class="case-kicker">CASE STUDY · 案例概览</div>
+        <h1 class="case-title">多院区复杂薪资规则全自动核算与工资表生成</h1>
+        <p class="case-desc">
+          针对口腔医疗集团多院区坐诊、阶梯提成、技工耗材扣减、排班补贴及社保个税规则繁复的痛点，系统直接对接基础业务与考勤数据源，按岗位序列规则引擎自动完成全集团算薪，一键输出总工资表与个人薪资条。点击下方任意脱敏样本即可查看薪资核算明细构成。
+        </p>
+      </div>
+      <div class="case-tags">
+        <span class="case-tag">Python 自动算薪引擎</span>
+        <span class="case-tag">多序列提成建模</span>
+        <span class="case-tag">一键出表与工资条</span>
+      </div>
+    </section>
+
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-lbl">单月自动算薪规模</div>
+        <div class="kpi-val">986 人</div>
+        <div class="kpi-note">覆盖 8 大院区医护与行政全员</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">内置岗位薪资方案</div>
+        <div class="kpi-val">6 大序列</div>
+        <div class="kpi-note">医师 / 护理 / 咨询 / 行政独立规则</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">全集团核算完成率</div>
+        <div class="kpi-val" style="color:var(--green);">100%</div>
+        <div class="kpi-note">应发、扣缴与实发自动出表</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">全量算薪出表耗时</div>
+        <div class="kpi-val">1.18 s</div>
+        <div class="kpi-note">替代原数天手工公式拆算</div>
+      </div>
+    </section>
+
+    <section class="workbench-grid">
+      <div class="panel-box">
+        <div class="filter-bar">
+          <div class="tabs" id="filter-tabs">
+            <button type="button" class="tab-btn is-active" data-filter="all">全部岗位样本</button>
+            <button type="button" class="tab-btn" data-filter="doc">正畸 / 种植医师</button>
+            <button type="button" class="tab-btn" data-filter="nurse">护理 / 咨询序列</button>
+            <button type="button" class="tab-btn" data-filter="admin">行政管理序列</button>
+          </div>
+          <span style="font-size:12px;color:var(--sub);">脱敏样本 · 点击任意行查看算薪明细</span>
+        </div>
+
+        <div class="emp-list" id="emp-list"></div>
+      </div>
+
+      <aside class="panel-box" id="inspector-panel"></aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.Lenis === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        new window.Lenis({ autoRaf: true, duration: 1.1 });
+      }
+
+      const RECORDS = [
+        {
+          id: 1, group: 'doc',
+          name: '陈*航', role: '正畸专科主任', clinic: '总院 + 东区分院坐诊',
+          base: '¥ 12,000.00', commission: '+ ¥ 43,920.00', adjust: '- ¥ 2,850.00（耗材分摊）',
+          deduct: '- ¥ 4,450.00', net: '¥ 48,620.00',
+          rule: '【医师阶梯算薪规则】系统自动汇总总院与东区两院区实收诊疗流水 ¥216,400，扣除隐形矫治技工加工费后匹配第 3 档提成比例，并自动叠加跨院坐诊交通补贴，最终扣减社保公积金与个税得出实发金额。'
+        },
+        {
+          id: 2, group: 'doc',
+          name: '林*雯', role: '种植主治医师', clinic: '中心旗舰院区',
+          base: '¥ 14,000.00', commission: '+ ¥ 46,800.00', adjust: '- ¥ 3,420.00（耗材分摊）',
+          deduct: '- ¥ 5,200.00', net: '¥ 52,180.00',
+          rule: '【种植专科算薪规则】依据种植一期/二期实收节点自动拆分业绩，按耗材出库明细精确扣除种植体成本，自动应用累进提成阶梯与全勤激励，直接生成个人月度薪资单。'
+        },
+        {
+          id: 3, group: 'nurse',
+          name: '周*宁', role: '资深配台护士', clinic: '南山院区 / 福田支援',
+          base: '¥ 6,200.00', commission: '+ ¥ 5,480.00（142 台次）', adjust: '+ ¥ 1,040.00（支援津贴）',
+          deduct: '- ¥ 880.00', net: '¥ 11,840.00',
+          rule: '【护理配台算薪规则】按固定岗薪 + 手术配台台次单价自动累加，并自动识别跨院区支援排班班次计发交通及支援津贴，免去各院区手工填报汇总。'
+        },
+        {
+          id: 4, group: 'nurse',
+          name: '郑*琪', role: '现场美学咨询师', clinic: '中心旗舰院区',
+          base: '¥ 6,500.00', commission: '+ ¥ 19,200.00', adjust: '- ¥ 400.00（退费冲减）',
+          deduct: '- ¥ 1,850.00', net: '¥ 23,450.00',
+          rule: '【咨询师提成规则】依据当月成单实收净业绩自动匹配阶梯提成率，若存在跨月退费单自动关联原合同冲减对应提成基数，核算透明可溯。'
+        },
+        {
+          id: 5, group: 'doc',
+          name: '梁*哲', role: '全科执业医师', clinic: '西区门诊部',
+          base: '¥ 9,500.00', commission: '+ ¥ 21,650.00', adjust: '+ ¥ 900.00（夜诊 6 次）',
+          deduct: '- ¥ 2,940.00', net: '¥ 29,110.00',
+          rule: '【全科医师算薪规则】自动读取门诊诊疗项目分类（全瓷冠/根管/洁牙等）分别扣除对应技工与耗材成本后计算提成，并依据排班表自动计入夜诊补贴。'
+        },
+        {
+          id: 6, group: 'admin',
+          name: '何*欣', role: '院感与前台主管', clinic: '东区分院',
+          base: '¥ 7,800.00', commission: '+ ¥ 2,520.00（绩效 1.08）', adjust: '+ ¥ 300.00（全勤奖）',
+          deduct: '- ¥ 1,020.00', net: '¥ 9,600.00',
+          rule: '【行政管理算薪规则】按固定岗薪 × 月度绩效考核系数自动计算绩效奖金，叠加满勤及岗位补贴，扣除个人社保公积金与个税后直接并入集团总工资表。'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let selectedId = 1;
+
+      const listEl = document.getElementById('emp-list');
+      const inspectorEl = document.getElementById('inspector-panel');
+
+      function render() {
+        const filtered = RECORDS.filter((r) => currentFilter === 'all' || r.group === currentFilter);
+
+        if (!filtered.some((r) => r.id === selectedId) && filtered.length) {
+          selectedId = filtered[0].id;
+        }
+
+        listEl.innerHTML = filtered
+          .map(
+            (r) => `
+          <button type="button" class="emp-row ${r.id === selectedId ? 'is-selected' : ''}" data-id="${r.id}">
+            <div>
+              <div class="emp-name">${r.name}</div>
+              <div class="emp-role">${r.role}</div>
+            </div>
+            <div class="emp-clinic">${r.clinic}</div>
+            <div class="emp-net">${r.net}</div>
+            <span class="badge-ok">已核算</span>
+          </button>`
+          )
+          .join('');
+
+        const cur = RECORDS.find((r) => r.id === selectedId) || RECORDS[0];
+        inspectorEl.innerHTML = `
+          <div class="inspector-title">${cur.name} · 月度薪资核算明细单</div>
+          <div class="inspector-sub">${cur.role} · ${cur.clinic}</div>
+
+          <div class="source-card">
+            <span class="src-name">1. 基础底薪与岗位薪资</span>
+            <span class="src-val">${cur.base}</span>
+          </div>
+          <div class="source-card">
+            <span class="src-name">2. 业绩阶梯提成 / 绩效</span>
+            <span class="src-val" style="color:var(--green);">${cur.commission}</span>
+          </div>
+          <div class="source-card">
+            <span class="src-name">3. 耗材分摊与排班补贴</span>
+            <span class="src-val">${cur.adjust}</span>
+          </div>
+          <div class="source-card">
+            <span class="src-name">4. 社保公积金与个税扣缴</span>
+            <span class="src-val" style="color:var(--sub);">${cur.deduct}</span>
+          </div>
+          <div class="source-card" style="border-color:rgba(56,189,248,0.38);background:rgba(56,189,248,0.07);">
+            <span class="src-name" style="color:#f8fafc;font-weight:700;">最终实发薪资合计</span>
+            <span class="src-val" style="color:#38bdf8;font-size:15.5px;">${cur.net}</span>
+          </div>
+
+          <div class="rule-note">
+            ${cur.rule}
+          </div>
+        `;
+      }
+
+      document.getElementById('filter-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const row = e.target.closest('.emp-row');
+        if (!row) return;
+        selectedId = Number(row.getAttribute('data-id'));
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
