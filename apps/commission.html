@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>提成手工系统 — 护士与洁牙师好评及项目提成核算案例 | WINSON</title>
+  <link rel="canonical" href="https://winson.qd.je/apps/commission.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
+  <style>
+    :root {
+      --bg: #05080d;
+      --panel: rgba(15, 22, 30, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --blue: #38bdf8;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 22% 0%, rgba(16, 185, 129, 0.14), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(8, 12, 18, 0.84);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 4vw, 40px);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 15px; border-radius: 980px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.2s;
+    }
+    .back-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .app-icon-sm {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(145deg, #10b981, #059669);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .showcase-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 980px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #a7f3d0; font-size: 12px; font-weight: 600;
+    }
+    .showcase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-light); box-shadow: 0 0 8px var(--emerald-light); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 64px; }
+
+    .case-banner {
+      padding: 24px 28px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(15, 22, 30, 0.88) 60%);
+      border: 1px solid rgba(16, 185, 129, 0.24); margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .case-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--emerald-light); text-transform: uppercase; margin-bottom: 6px; }
+    .case-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .case-desc { font-size: 13.5px; line-height: 1.68; color: #cbd5e1; max-width: 760px; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .case-tag { padding: 5px 12px; border-radius: 980px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); font-size: 12px; color: #e2e8f0; }
+
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 16px; margin-bottom: 24px; }
+    .impact-card { padding: 20px 22px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); }
+    .impact-card.is-before { border-color: rgba(251, 113, 133, 0.22); background: linear-gradient(160deg, rgba(251, 113, 133, 0.06), rgba(15, 22, 30, 0.88) 55%); }
+    .impact-card.is-after { border-color: rgba(52, 211, 153, 0.25); background: linear-gradient(160deg, rgba(52, 211, 153, 0.08), rgba(15, 22, 30, 0.88) 55%); }
+    .impact-card.is-risk { border-color: rgba(56, 189, 248, 0.25); background: linear-gradient(160deg, rgba(56, 189, 248, 0.07), rgba(15, 22, 30, 0.88) 55%); }
+    .impact-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 980px; margin-bottom: 10px; }
+    .is-before .impact-badge { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+    .is-after .impact-badge { background: rgba(52, 211, 153, 0.16); color: var(--emerald-light); }
+    .is-risk .impact-badge { background: rgba(56, 189, 248, 0.16); color: var(--blue); }
+    .impact-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; color: #ffffff; }
+    .impact-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; line-height: 1.6; color: #cbd5e1; }
+    .impact-list li strong { color: #ffffff; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { padding: 20px 22px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); }
+    .kpi-lbl { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 11.5px; color: var(--emerald-light); margin-top: 6px; }
+
+    .workbench-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+    .panel-box { border-radius: 24px; background: var(--panel); border: 1px solid var(--border); padding: 24px; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 6px 14px; border-radius: 980px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04); color: var(--sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .tab-btn.is-active { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.55); color: #fff; }
+
+    .emp-list { display: flex; flex-direction: column; gap: 8px; }
+    .emp-row {
+      display: grid; grid-template-columns: 1.15fr 1fr auto; align-items: center; gap: 12px;
+      padding: 13px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent; cursor: pointer; text-align: left; color: inherit; font-family: inherit; transition: all 0.2s;
+    }
+    .emp-row:hover { background: rgba(255, 255, 255, 0.06); }
+    .emp-row.is-selected { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); }
+    .emp-name { font-weight: 700; font-size: 13.5px; }
+    .emp-role { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+    .emp-stat { font-size: 12.5px; color: #cbd5e1; }
+    .badge-ok { padding: 3px 10px; border-radius: 980px; font-size: 11px; font-weight: 600; background: rgba(52, 211, 153, 0.16); color: var(--emerald-light); }
+
+    .inspector-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .inspector-sub { font-size: 12.5px; color: var(--sub); margin-bottom: 18px; }
+    .source-card {
+      padding: 13px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border); margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .src-name { font-size: 12.5px; color: var(--sub); }
+    .src-val { font-size: 13px; font-weight: 600; text-align: right; color: #e2e8f0; }
+    .rule-note {
+      margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 13px; line-height: 1.65;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #a7f3d0;
+    }
+
+    @media (max-width: 960px) {
+      .impact-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .emp-row { grid-template-columns: 1fr auto; }
+      .emp-stat { display: none; }
+      .app-brand span:last-child { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar">
+    <a href="../index.html#apps" class="back-pill">← 返回 WINSON 主页</a>
+    <div class="app-brand">
+      <span class="app-icon-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </span>
+      <span>提成手工系统 · 护士与洁牙师好评及项目提成核算</span>
+    </div>
+    <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
+  </header>
+
+  <main class="container">
+    <section class="case-banner">
+      <div>
+        <div class="case-kicker">CASE STUDY · 案例概览</div>
+        <h1 class="case-title">30 个院区护士与洁牙师口碑好评及项目提成集中核算</h1>
+        <p class="case-desc">
+          针对 30 个院区护士、医助及洁牙师的日常零碎激励项（患者口碑好评奖励、洁牙项目专项提成等），将原本散落在聊天截图与手工登记本上的记录集中化管理，后台灵活配置激励标准，月底自动按人汇总并直连集团薪资核算系统。
+        </p>
+      </div>
+      <div class="case-tags">
+        <span class="case-tag">30 院区覆盖</span>
+        <span class="case-tag">好评去重核验</span>
+        <span class="case-tag">自动汇入发薪表</span>
+      </div>
+    </section>
+
+    <section class="impact-grid">
+      <div class="impact-card is-before">
+        <span class="impact-badge">改造前 · 群截图与纸本登记</span>
+        <div class="impact-title">好评和项目提成散落各处，月底对账头疼</div>
+        <ul class="impact-list">
+          <li>• <strong>人工翻记录：</strong>护士和洁牙师把患者好评截图发微信群，月底由主管逐条翻聊天记录数条数。</li>
+          <li>• <strong>手工汇总易漏：</strong>洁牙等专项提成靠纸本或零散表格登记，月底与发薪表二次对接耗时且易错。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-after">
+        <span class="impact-badge">改造后 · 提成手工系统</span>
+        <div class="impact-title">按人按项结构化登记，月底自动汇总出账</div>
+        <ul class="impact-list">
+          <li>• <strong>标准自动核算：</strong>有效好评与洁牙项目按后台配置规则自动归集核算，告别人工翻群统计。</li>
+          <li>• <strong>无缝衔接薪资：</strong>月底一键汇总个人专项提成，直接同步至集团薪资核算系统发放。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-risk">
+        <span class="impact-badge">堵住的核心风险</span>
+        <div class="impact-title">杜绝重复申领、漏算错发与激励失效</div>
+        <ul class="impact-list">
+          <li>• <strong>防止好评重复报账：</strong>按单据与归属人唯一性校验，杜绝同一条好评多人或跨月重复申领。</li>
+          <li>• <strong>避免漏发挫伤积极性：</strong>每项好评与洁牙提成记录清晰可查，提升一线医护服务口碑动力。</li>
+          <li>• <strong>消除台账脱节：</strong>专项提成记录与院区实际接诊情况对齐，账目透明可追溯。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-lbl">覆盖服务规模</div>
+        <div class="kpi-val">30 个院区</div>
+        <div class="kpi-note">护士 · 医助 · 洁牙师全覆盖</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">口碑好评激励</div>
+        <div class="kpi-val" style="color:var(--emerald-light);">自动核验</div>
+        <div class="kpi-note">按公司既定标准去重归属</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">洁牙项目提成</div>
+        <div class="kpi-val">灵活配置</div>
+        <div class="kpi-note">后台统一维护计提标准</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">发薪联动方式</div>
+        <div class="kpi-val">自动汇总</div>
+        <div class="kpi-note">月底直接同步薪资核算系统</div>
+      </div>
+    </section>
+
+    <section class="workbench-grid">
+      <div class="panel-box">
+        <div class="filter-bar">
+          <div class="tabs" id="filter-tabs">
+            <button type="button" class="tab-btn is-active" data-filter="all">全部人员样本</button>
+            <button type="button" class="tab-btn" data-filter="hygienist">洁牙师序列</button>
+            <button type="button" class="tab-btn" data-filter="nurse">护士 / 医助序列</button>
+          </div>
+          <span style="font-size:12px;color:var(--sub);">脱敏功能演示 · 点击查看核算维度</span>
+        </div>
+
+        <div class="emp-list" id="emp-list"></div>
+      </div>
+
+      <aside class="panel-box" id="inspector-panel"></aside>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.Lenis === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        new window.Lenis({ autoRaf: true, duration: 1.1 });
+      }
+
+      const RECORDS = [
+        {
+          id: 1, group: 'hygienist',
+          name: '苏*雅', role: '资深洁牙师', clinic: '旗舰院区',
+          summary: '口碑好评 + 洁牙项目提成',
+          reviewStatus: '已核验归属 · 按标准计奖',
+          projectStatus: '洁牙项目已按既定规则自动归集',
+          syncStatus: '已同步至月度薪资核算表',
+          rule: '【洁牙师激励模块】系统自动汇总该洁牙师名下的有效患者好评与洁牙服务提成，具体奖励单价与计提规则由管理员在后台保密维护，月底自动同步发薪。'
+        },
+        {
+          id: 2, group: 'hygienist',
+          name: '刘*洁', role: '洁牙师', clinic: '东区分院',
+          summary: '口碑好评 + 洁牙项目提成',
+          reviewStatus: '已核验归属 · 自动去重',
+          projectStatus: '常规及专项洁牙已自动归集',
+          syncStatus: '已同步至月度薪资核算表',
+          rule: '【洁牙师激励模块】替代传统手工划表记录，有效好评与洁牙次数清晰留痕，员工与主管均可按周期快速核对。'
+        },
+        {
+          id: 3, group: 'nurse',
+          name: '周*宁', role: '资深护士', clinic: '旗舰院区',
+          summary: '口碑好评专项激励',
+          reviewStatus: '已核验归属 · 按标准计奖',
+          projectStatus: '配台专项服务激励已同步',
+          syncStatus: '已同步至月度薪资核算表',
+          rule: '【护士激励模块】患者平台有效好评统一录入并自动校验归属人，杜绝群里翻截图漏记或重复统计，月底自动汇总发薪。'
+        },
+        {
+          id: 4, group: 'nurse',
+          name: '许*敏', role: '医助', clinic: '片区院区',
+          summary: '口碑好评 + 协助专项激励',
+          reviewStatus: '已核验归属 · 按标准计奖',
+          projectStatus: '临床协助专项激励已归集',
+          syncStatus: '已同步至月度薪资核算表',
+          rule: '【医助激励模块】涵盖好评奖励及专项临床协助补贴，按公司既定规则自动汇总，零手工二次对账。'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let selectedId = 1;
+      const listEl = document.getElementById('emp-list');
+      const inspectorEl = document.getElementById('inspector-panel');
+
+      function render() {
+        const filtered = RECORDS.filter((r) => currentFilter === 'all' || r.group === currentFilter);
+        if (!filtered.some((r) => r.id === selectedId) && filtered.length) selectedId = filtered[0].id;
+
+        listEl.innerHTML = filtered
+          .map(
+            (r) => `
+          <button type="button" class="emp-row ${r.id === selectedId ? 'is-selected' : ''}" data-id="${r.id}">
+            <div>
+              <div class="emp-name">${r.name}</div>
+              <div class="emp-role">${r.role} · ${r.clinic}</div>
+            </div>
+            <div class="emp-stat">${r.summary}</div>
+            <span class="badge-ok">已汇总</span>
+          </button>`
+          )
+          .join('');
+
+        const cur = RECORDS.find((r) => r.id === selectedId) || RECORDS[0];
+        inspectorEl.innerHTML = `
+          <div class="inspector-title">${cur.name} · 专项提成核算示例</div>
+          <div class="inspector-sub">${cur.role} · ${cur.clinic}（单价与计提标准已脱敏）</div>
+
+          <div class="source-card">
+            <span class="src-name">1. 患者口碑好评激励</span>
+            <span class="src-val" style="color:var(--emerald-light);">${cur.reviewStatus}</span>
+          </div>
+          <div class="source-card">
+            <span class="src-name">2. 洁牙 / 专项项目提成</span>
+            <span class="src-val">${cur.projectStatus}</span>
+          </div>
+          <div class="source-card" style="border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.08);">
+            <span class="src-name" style="color:#f8fafc;font-weight:700;">3. 发薪表联动状态</span>
+            <span class="src-val" style="color:#34d399;">${cur.syncStatus}</span>
+          </div>
+
+          <div class="rule-note">${cur.rule}</div>
+        `;
+      }
+
+      document.getElementById('filter-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const row = e.target.closest('.emp-row');
+        if (!row) return;
+        selectedId = Number(row.getAttribute('data-id'));
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
