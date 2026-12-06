@@ -177,7 +177,7 @@ window.SITE_CONFIG = {
     wechatTip: "微信扫一扫 / 手机端长按识别",
     wechatSubTip: "请注明来意（产品合作 / 技术交流）",
     email: "hello@winson.qd.je",
-    github: "https://github.com/lyc77215-a11y/winson-homepage",
+    github: "https://github.com/winsoncc/winson-homepage",
     copyright: "© 2026 WINSON · winson.qd.je"
   }
 };
