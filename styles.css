@@ -35,9 +35,6 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* =========================================================
-   WEBGL RADIANT HORIZON & CSS GRADIENT FALLBACK
-   ========================================================= */
 .aurora-backdrop {
   position: fixed;
   inset: 0;
@@ -56,7 +53,7 @@ body.modal-open {
 }
 
 /* =========================================================
-   TOP FLOATING GLASS HEADER
+   TOP FLOATING GLASS HEADER & WINSON EMBLEM
    ========================================================= */
 .top-nav-wrap {
   position: fixed;
@@ -74,7 +71,7 @@ body.modal-open {
   pointer-events: auto;
   width: min(1040px, 100%);
   height: 50px;
-  padding: 0 8px 0 20px;
+  padding: 0 8px 0 14px;
   border-radius: 980px;
   background: rgba(12, 15, 24, 0.62);
   -webkit-backdrop-filter: saturate(180%) blur(22px);
@@ -99,17 +96,16 @@ body.modal-open {
   gap: 10px;
   text-decoration: none;
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13.5px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 
-.brand-spark {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff, #38bdf8);
-  box-shadow: 0 0 14px #38bdf8;
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.38));
 }
 
 .brand-domain-sub {
@@ -668,7 +664,7 @@ main {
 }
 
 /* =========================================================
-   FOOTER & MACOS FLOATING MAGNETIC DOCK (GPU Transform)
+   FOOTER & MACOS FLOATING MAGNETIC DOCK
    ========================================================= */
 .portal-footer {
   text-align: center;
@@ -790,7 +786,7 @@ main {
 }
 
 /* =========================================================
-   CLEAN DIRECT MAIL MODAL
+   DUAL-MODE CONTACT MODAL (WECHAT QR + EMAIL)
    ========================================================= */
 .modal-backdrop {
   position: fixed;
@@ -821,12 +817,12 @@ main {
 }
 
 .mail-dialog {
-  width: min(480px, 100%);
+  width: min(460px, 100%);
   border-radius: 28px;
   background: #111522;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
-  padding: 28px;
+  padding: 26px 28px 28px;
   transform: translate3d(0, 18px, 0) scale(0.97);
   transition: transform 0.32s var(--ease-out-expo);
 }
@@ -839,7 +835,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .dialog-kicker {
@@ -863,16 +859,94 @@ main {
 }
 
 .dialog-title {
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .dialog-sub {
-  font-size: 14.5px;
-  line-height: 1.68;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--text-secondary);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.contact-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 18px;
+}
+
+.contact-tab {
+  height: 36px;
+  border-radius: 980px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.contact-tab.is-active {
+  background: #ffffff;
+  color: #030612;
+}
+
+.contact-panel {
+  display: none;
+}
+
+.contact-panel.is-active {
+  display: block;
+}
+
+.qr-card-box {
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.qr-frame {
+  width: 196px;
+  height: 196px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.25);
+  margin-bottom: 14px;
+}
+
+.qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+.qr-caption {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.qr-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
 }
 
 .email-card-box {
@@ -928,9 +1002,6 @@ main {
   transform: translate3d(0, 0, 0);
 }
 
-/* =========================================================
-   RESPONSIVE & ACCESSIBILITY
-   ========================================================= */
 @media (hover: none) {
   .dock-tooltip {
     display: none;

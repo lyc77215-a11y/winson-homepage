@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="李蕴成 Winson — 独立软件创造者与数字产品设计" />
+  <meta name="description" content="WINSON — 独立软件创造者与数字产品设计，专注复杂业务自动化与高质感数字产品构建。" />
   <meta name="theme-color" content="#020308" />
-  <title>李蕴成 Winson — 独立软件创造者与数字产品设计</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070b18'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%2338bdf8'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+
+  <!-- Open Graph / 微信与社交分享卡片配置 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://winson.qd.je/" />
+  <meta property="og:title" content="WINSON · 独立软件创造者与数字产品设计" />
+  <meta property="og:description" content="将繁复的现实业务，亲手打磨成清晰、可靠、顺手的数字产品。查看千人薪资核算系统与员工成长助手案例。" />
+  <meta property="og:image" content="https://winson.qd.je/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WINSON · 独立软件创造者与数字产品设计" />
+  <meta name="twitter:description" content="将繁复的现实业务，亲手打磨成清晰、可靠、顺手的数字产品。" />
+  <meta name="twitter:image" content="https://winson.qd.je/assets/og-cover.png" />
+
+  <title>WINSON · 独立软件创造者与数字产品设计</title>
+  <link rel="canonical" href="https://winson.qd.je/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,8 +34,21 @@
   <!-- Top Floating Frosted Glass Header -->
   <div class="top-nav-wrap">
     <header class="top-nav" id="top-nav">
-      <a href="#top" class="brand-mark">
-        <span class="brand-spark"></span>
+      <a href="#top" class="brand-mark" aria-label="WINSON 首页">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="navWGrad" x1="14" y1="18" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1329" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+            <path d="M15 21L22.5 44L32 27.5L41.5 44L49 21" stroke="url(#navWGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="18.5" r="2.8" fill="#38bdf8"/>
+          </svg>
+        </span>
         <span id="nav-brand-name">WINSON</span>
         <span class="brand-domain-sub" id="nav-domain-sub">winson.qd.je</span>
       </a>
@@ -32,7 +59,7 @@
         <a href="#craft" class="nav-link">技术底座</a>
       </nav>
 
-      <button type="button" class="nav-cta" id="nav-cta" data-open-mail="true">写信给我</button>
+      <button type="button" class="nav-cta" id="nav-cta" data-open-mail="true">联系我</button>
     </header>
   </div>
 
@@ -71,7 +98,7 @@
         <div class="section-kicker" id="apps-kicker">SELECTED CASE STUDIES</div>
         <h2 class="section-display-title" id="apps-title">独立构建的数字产品案例</h2>
         <p class="section-subcopy" id="apps-subtitle">
-          每一款系统均源于真实业务场景深度打磨。点击卡片即可查看脱敏案例演示与交互细节。
+          每一款系统均源于真实业务场景深度打磨。点击卡片即可查看业务前后对比与脱敏交互演示。
         </p>
       </div>
 
@@ -92,10 +119,10 @@
     <footer class="portal-footer" id="contact">
       <h2 class="footer-headline" id="footer-headline">期待与你交流。</h2>
       <p class="footer-sub" id="footer-sub">
-        无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎随时来信，每一封邮件我都会认真回复。
+        无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎扫码加微信或直接发邮件联系。
       </p>
-      <button type="button" class="btn-glow-primary" data-open-mail="true">发邮件联系我</button>
-      <div class="footer-copy" id="footer-copy">© 2026 李蕴成 Winson · winson.qd.je</div>
+      <button type="button" class="btn-glow-primary" data-open-mail="true">扫码加微信 / 发邮件</button>
+      <div class="footer-copy" id="footer-copy">© 2026 WINSON · winson.qd.je</div>
     </footer>
   </main>
 
@@ -120,9 +147,9 @@
         <span class="dock-tooltip">案例：员工成长助手</span>
       </a>
       <div class="dock-sep" aria-hidden="true"></div>
-      <button type="button" class="dock-item" data-open-mail="true" aria-label="写信给我">
+      <button type="button" class="dock-item" data-open-mail="true" aria-label="联系我">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <span class="dock-tooltip">写信给我</span>
+        <span class="dock-tooltip">微信 / 邮件联系</span>
       </button>
       <a href="https://github.com/lyc77215-a11y/winson-homepage" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-github" aria-label="GitHub">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
@@ -131,7 +158,7 @@
     </nav>
   </div>
 
-  <!-- DIRECT MAIL DIALOG -->
+  <!-- DUAL-MODE CONTACT DIALOG (WECHAT QR + DIRECT EMAIL) -->
   <div class="modal-backdrop" id="mail-backdrop" aria-hidden="true">
     <div class="mail-dialog" role="dialog" aria-modal="true" aria-labelledby="mail-dialog-title">
       <div class="dialog-head">
@@ -141,11 +168,30 @@
       <h3 class="dialog-title" id="mail-dialog-title">期待与你交流。</h3>
       <p class="dialog-sub" id="mail-dialog-sub"></p>
 
-      <div class="email-card-box">
-        <div class="email-addr" id="mail-addr-text">hello@winson.qd.je</div>
-        <div class="email-btn-row">
-          <button type="button" class="btn-glow-primary" id="copy-mail-btn" style="padding:10px 22px;font-size:13.5px;">一键复制邮箱</button>
-          <a href="mailto:hello@winson.qd.je" class="btn-glass-secondary" id="mailto-launch-btn" style="padding:10px 20px;font-size:13.5px;">打开邮件客户端写信 ↗</a>
+      <div class="contact-tabs" id="contact-tabs" role="tablist">
+        <button type="button" class="contact-tab is-active" data-contact-tab="wechat" role="tab" aria-selected="true">微信扫码</button>
+        <button type="button" class="contact-tab" data-contact-tab="email" role="tab" aria-selected="false">发送邮件</button>
+      </div>
+
+      <!-- Tab 1: WeChat QR Photo -->
+      <div class="contact-panel is-active" id="contact-panel-wechat">
+        <div class="qr-card-box">
+          <div class="qr-frame">
+            <img src="./assets/wechat-qr.jpg" alt="Winson 微信二维码" class="qr-img" id="wechat-qr-img" />
+          </div>
+          <div class="qr-caption" id="wechat-qr-tip">微信扫一扫 / 手机端长按识别</div>
+          <div class="qr-sub" id="wechat-qr-subtip">请注明来意（产品合作 / 技术交流）</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Direct Email -->
+      <div class="contact-panel" id="contact-panel-email">
+        <div class="email-card-box">
+          <div class="email-addr" id="mail-addr-text">hello@winson.qd.je</div>
+          <div class="email-btn-row">
+            <button type="button" class="btn-glow-primary" id="copy-mail-btn" style="padding:10px 22px;font-size:13.5px;">一键复制邮箱</button>
+            <a href="mailto:hello@winson.qd.je" class="btn-glass-secondary" id="mailto-launch-btn" style="padding:10px 20px;font-size:13.5px;">打开邮件客户端写信 ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -153,7 +199,7 @@
 
   <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
 
-  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <script src="site.config.js" defer></script>
   <script src="aurora.js" defer></script>
   <script src="app.js" defer></script>

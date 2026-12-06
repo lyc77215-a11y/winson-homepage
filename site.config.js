@@ -1,14 +1,14 @@
 /**
  * ============================================================================
- * Winson (李蕴成) 个人品牌介绍页 & 作品案例展示全局配置 (v7)
- * 修改此文件即可自定义个人介绍、导航项、作品案例链接与联系邮箱
+ * Winson (李蕴成) 个人品牌介绍页 & 作品案例展示全局配置 (v8)
+ * 替换微信二维码只需把你的二维码图片放到 assets/ 目录，并修改下方 contact.wechatQrImage 路径即可
  * ============================================================================
  */
 window.SITE_CONFIG = {
   // 站点标识与页面标题
   brandName: "WINSON",
   domainLabel: "winson.qd.je",
-  pageTitle: "李蕴成 Winson — 独立软件创造者与数字产品设计",
+  pageTitle: "WINSON · 独立软件创造者与数字产品设计",
 
   // 顶部极简导航（由 app.js 自动渲染）
   navLinks: [
@@ -17,11 +17,11 @@ window.SITE_CONFIG = {
     { label: "技术底座", href: "#craft" }
   ],
   navCta: {
-    label: "写信给我",
+    label: "联系我",
     openContact: true
   },
 
-  // 首屏：聚焦「李蕴成 Winson 本人」的巨幕开场
+  // 首屏：聚焦「WINSON」的巨幕开场
   hero: {
     monogram: "WINSON · 李蕴成",
     headline: "让复杂的世界，<br><span>井然有序地运转。</span>",
@@ -68,14 +68,14 @@ window.SITE_CONFIG = {
   appsSection: {
     kicker: "SELECTED CASE STUDIES",
     title: "独立构建的数字产品案例",
-    subtitle: "每一款系统均源于真实业务场景深度打磨。点击卡片即可查看脱敏案例演示与交互细节。",
+    subtitle: "每一款系统均源于真实业务场景深度打磨。点击卡片即可查看业务前后对比与脱敏交互演示。",
     apps: [
       {
         id: "payroll-pro",
         badge: "ENTERPRISE PAYROLL · 集团全自动算薪案例",
         name: "薪资核算系统",
         fullName: "口腔集团千人全自动薪资核算平台",
-        tagline: "覆盖近千名医护与行政多院区业绩提成、技工耗材扣减、考勤补贴与社保个税，一键完成全集团自动算薪与工资表生成。",
+        tagline: "覆盖近千名医护与行政多院区业绩提成、技工耗材扣减、考勤补贴与社保个税，将原本横跨 20 天的「前台→人力→财务→董事长」算薪审批链压缩至秒级精准出表。",
         accent: "#38bdf8",
         accentSecondary: "#34d399",
         iconType: "payroll",
@@ -84,8 +84,8 @@ window.SITE_CONFIG = {
         ctaText: "查看案例演示 ↗",
         metrics: [
           { val: "986 人", lbl: "单月自动算薪规模" },
-          { val: "6 大序列", lbl: "医护行政规则全覆盖" },
-          { val: "秒级", lbl: "全量算薪出表速度" }
+          { val: "20 天 → 秒级", lbl: "算薪周期极致压缩" },
+          { val: "零错漏", lbl: "统一规则自动出表" }
         ],
         previewRows: [
           { left: "正畸 / 种植医师序列", mid: "诊疗流水 × 技工耗材 × 阶梯提成", status: "已核算", ok: true },
@@ -131,12 +131,15 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 联系方式与底部区
+  // 联系方式与底部区（弹窗支持「微信扫码」与「发送邮件」双模式）
   contact: {
     headline: "期待与你交流。",
-    subline: "无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎随时来信，每一封邮件我都会认真回复。",
+    subline: "无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎扫码加微信或直接发邮件联系。",
+    wechatQrImage: "./assets/wechat-qr.jpg",
+    wechatTip: "微信扫一扫 / 手机端长按识别",
+    wechatSubTip: "请注明来意（产品合作 / 技术交流）",
     email: "hello@winson.qd.je",
     github: "https://github.com/lyc77215-a11y/winson-homepage",
-    copyright: "© 2026 李蕴成 Winson · winson.qd.je"
+    copyright: "© 2026 WINSON · winson.qd.je"
   }
 };

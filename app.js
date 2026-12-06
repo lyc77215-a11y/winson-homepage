@@ -20,8 +20,8 @@
       return `
         <div class="app-squircle-icon" style="background:linear-gradient(145deg, #0ea5e9, #1d4ed8);">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="4"/>
-            <path d="M8 12l2.5 2.5L16 9"/>
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <path d="M8 10h8M8 14h5"/>
           </svg>
         </div>`;
     }
@@ -204,6 +204,9 @@
     const ma = document.getElementById('mail-addr-text');
     const ml = document.getElementById('mailto-launch-btn');
     const dg = document.getElementById('dock-github');
+    const qrImg = document.getElementById('wechat-qr-img');
+    const qrTip = document.getElementById('wechat-qr-tip');
+    const qrSub = document.getElementById('wechat-qr-subtip');
 
     if (fh && cfg.contact.headline) fh.textContent = cfg.contact.headline;
     if (fs && cfg.contact.subline) fs.textContent = cfg.contact.subline;
@@ -213,10 +216,13 @@
     if (ma) ma.textContent = activeEmail;
     if (ml) ml.setAttribute('href', `mailto:${activeEmail}`);
     if (dg && cfg.contact.github) dg.setAttribute('href', cfg.contact.github);
+    if (qrImg && cfg.contact.wechatQrImage) qrImg.setAttribute('src', cfg.contact.wechatQrImage);
+    if (qrTip && cfg.contact.wechatTip) qrTip.textContent = cfg.contact.wechatTip;
+    if (qrSub && cfg.contact.wechatSubTip) qrSub.textContent = cfg.contact.wechatSubTip;
   }
 
   // =========================================================================
-  // LENIS INERTIAL SMOOTH SCROLL (Apple-caliber scroll feel)
+  // LENIS INERTIAL SMOOTH SCROLL
   // =========================================================================
   let lenis = null;
   if (typeof window.Lenis === 'function' && !prefersReducedMotion) {
@@ -249,9 +255,7 @@
     });
   }
 
-  if (lenis) {
-    lenis.on('scroll', updateScrollEffects);
-  }
+  if (lenis) lenis.on('scroll', updateScrollEffects);
   window.addEventListener('scroll', updateScrollEffects, { passive: true });
   updateScrollEffects();
 
@@ -309,7 +313,7 @@
   }
 
   // =========================================================================
-  // DIRECT MAIL MODAL & COPY HANDLER
+  // DUAL-MODE CONTACT MODAL (WECHAT QR + EMAIL)
   // =========================================================================
   const mailBackdrop = document.getElementById('mail-backdrop');
 
@@ -327,6 +331,18 @@
     mailBackdrop.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
     if (lenis) lenis.start();
+  }
+
+  function switchContactTab(tabKey) {
+    document.querySelectorAll('.contact-tab').forEach((btn) => {
+      const active = btn.getAttribute('data-contact-tab') === tabKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const wechatPanel = document.getElementById('contact-panel-wechat');
+    const emailPanel = document.getElementById('contact-panel-email');
+    if (wechatPanel) wechatPanel.classList.toggle('is-active', tabKey === 'wechat');
+    if (emailPanel) emailPanel.classList.toggle('is-active', tabKey === 'email');
   }
 
   function copyText(text) {
@@ -356,6 +372,11 @@
     const el = e.target && e.target.nodeType === 1 ? e.target : e.target ? e.target.parentElement : null;
     if (!el) return;
 
+    const tabBtn = el.closest('[data-contact-tab]');
+    if (tabBtn) {
+      switchContactTab(tabBtn.getAttribute('data-contact-tab'));
+      return;
+    }
     if (el.closest('[data-open-mail="true"]')) {
       e.preventDefault();
       openMailModal();
