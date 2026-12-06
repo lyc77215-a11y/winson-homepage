@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>薪资核算系统 — 口腔集团千人全自动算薪案例展示 | Winson 作品</title>
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+  <title>薪资核算系统 — 口腔集团千人全自动算薪案例展示 | WINSON</title>
+  <link rel="canonical" href="https://winson.qd.je/apps/payroll.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
   <style>
     :root {
       --bg: #05070e;
@@ -13,6 +16,7 @@
       --accent: #38bdf8;
       --green: #34d399;
       --amber: #fbbf24;
+      --rose: #fb7185;
       --text: #f8fafc;
       --sub: #94a3b8;
     }
@@ -102,7 +106,7 @@
       border-radius: 22px;
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(16, 20, 32, 0.85) 60%);
       border: 1px solid rgba(56, 189, 248, 0.22);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -142,6 +146,62 @@
       color: #e2e8f0;
     }
 
+    /* Before vs After & Risk Mitigation */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .impact-card {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .impact-card.is-before {
+      border-color: rgba(251, 113, 133, 0.22);
+      background: linear-gradient(160deg, rgba(251, 113, 133, 0.06), rgba(16, 20, 32, 0.88) 55%);
+    }
+    .impact-card.is-after {
+      border-color: rgba(52, 211, 153, 0.25);
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.07), rgba(16, 20, 32, 0.88) 55%);
+    }
+    .impact-card.is-risk {
+      border-color: rgba(56, 189, 248, 0.25);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.07), rgba(16, 20, 32, 0.88) 55%);
+    }
+    .impact-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 980px;
+      margin-bottom: 10px;
+    }
+    .is-before .impact-badge { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+    .is-after .impact-badge { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .is-risk .impact-badge { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+    .impact-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .impact-list li strong {
+      color: #ffffff;
+    }
+
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -149,13 +209,13 @@
       margin-bottom: 24px;
     }
     .kpi-card {
-      padding: 22px 24px;
+      padding: 20px 22px;
       border-radius: 20px;
       background: var(--panel);
       border: 1px solid var(--border);
     }
     .kpi-lbl { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
-    .kpi-val { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
     .kpi-note { font-size: 11.5px; color: var(--green); margin-top: 6px; }
 
     .workbench-grid {
@@ -257,7 +317,8 @@
       color: #bae6fd;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
+      .impact-grid { grid-template-columns: 1fr; }
       .kpi-row { grid-template-columns: repeat(2, 1fr); }
       .workbench-grid { grid-template-columns: 1fr; }
     }
@@ -270,7 +331,7 @@
 </head>
 <body>
   <header class="app-topbar">
-    <a href="../index.html#apps" class="back-pill">← 返回 Winson 主页</a>
+    <a href="../index.html#apps" class="back-pill">← 返回 WINSON 主页</a>
     <div class="app-brand">
       <span class="app-icon-sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
@@ -286,13 +347,44 @@
         <div class="case-kicker">CASE STUDY · 案例概览</div>
         <h1 class="case-title">多院区复杂薪资规则全自动核算与工资表生成</h1>
         <p class="case-desc">
-          针对口腔医疗集团多院区坐诊、阶梯提成、技工耗材扣减、排班补贴及社保个税规则繁复的痛点，系统直接对接基础业务与考勤数据源，按岗位序列规则引擎自动完成全集团算薪，一键输出总工资表与个人薪资条。点击下方任意脱敏样本即可查看薪资核算明细构成。
+          针对口腔医疗集团多院区坐诊、阶梯提成、技工耗材扣减、排班补贴及社保个税规则繁复的痛点，系统直接对接基础业务与考勤数据源，按岗位序列规则引擎自动完成全集团算薪，一键输出总工资表与个人薪资条。
         </p>
       </div>
       <div class="case-tags">
         <span class="case-tag">Python 自动算薪引擎</span>
         <span class="case-tag">多序列提成建模</span>
         <span class="case-tag">一键出表与工资条</span>
+      </div>
+    </section>
+
+    <!-- BEFORE VS AFTER & RISK CONTROL -->
+    <section class="impact-grid">
+      <div class="impact-card is-before">
+        <span class="impact-badge">改造前 · 传统手工模式</span>
+        <div class="impact-title">每月 1 号算到 20 号，耗时约 20 天</div>
+        <ul class="impact-list">
+          <li>• <strong>四级冗长串联：</strong>先由各院区前台主管手工算一遍 → 人力算薪同事二次核算 → 财务审批 → 董事长终审，全链条横跨 1 号至 20 号。</li>
+          <li>• <strong>一处出错全盘打回：</strong>多源 Excel 口径极易偏差，财务或终审发现问题就得退回重算，临近发薪日极易卡壳。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-after">
+        <span class="impact-badge">改造后 · 自动算薪系统</span>
+        <div class="impact-title">统一引擎秒级出表，精力回归复核</div>
+        <ul class="impact-list">
+          <li>• <strong>一次算准出表：</strong>导入源数据后按岗位序列规则自动完成全部薪资计算，直接生成集团总表与个人明细。</li>
+          <li>• <strong>前置提速护航审批：</strong>省去前台与人力反复对数的冗长耗时，为财务复核与董事长终审留出充裕窗口期，稳保 20 号准时发薪。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-risk">
+        <span class="impact-badge">堵住的核心风险</span>
+        <div class="impact-title">消除错漏算、口径偏差与劳资隐患</div>
+        <ul class="impact-list">
+          <li>• <strong>杜绝多级转手失误：</strong>消除前台与人力两轮手工抄录、公式错位、耗材扣减漏项等人为差错。</li>
+          <li>• <strong>消除跨院口径不一：</strong>统一阶梯提成、跨院坐诊分摊与退费冲减标准，避免“同岗不同算”引发薪资争议。</li>
+          <li>• <strong>规避审批卡壳与迟发风险：</strong>前置算薪一次准确且全程留痕可溯源，财务与董事长审批不再因表内误差反复打回。</li>
+        </ul>
       </div>
     </section>
 
@@ -303,6 +395,11 @@
         <div class="kpi-note">覆盖 8 大院区医护与行政全员</div>
       </div>
       <div class="kpi-card">
+        <div class="kpi-lbl">算薪周期压缩</div>
+        <div class="kpi-val" style="color:var(--accent);">20 天 → 秒级</div>
+        <div class="kpi-note">释放四级算薪审批前置耗时</div>
+      </div>
+      <div class="kpi-card">
         <div class="kpi-lbl">内置岗位薪资方案</div>
         <div class="kpi-val">6 大序列</div>
         <div class="kpi-note">医师 / 护理 / 咨询 / 行政独立规则</div>
@@ -311,11 +408,6 @@
         <div class="kpi-lbl">全集团核算完成率</div>
         <div class="kpi-val" style="color:var(--green);">100%</div>
         <div class="kpi-note">应发、扣缴与实发自动出表</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-lbl">全量算薪出表耗时</div>
-        <div class="kpi-val">1.18 s</div>
-        <div class="kpi-note">替代原数天手工公式拆算</div>
       </div>
     </section>
 
@@ -338,7 +430,7 @@
     </section>
   </main>
 
-  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       if (typeof window.Lenis === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

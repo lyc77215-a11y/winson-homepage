@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>员工成长助手 — 入职、转正提醒与每日考核平台案例展示 | Winson 作品</title>
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+  <title>员工成长助手 — 入职、转正提醒与每日考核平台案例展示 | WINSON</title>
+  <link rel="canonical" href="https://winson.qd.je/apps/growth.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
   <style>
     :root {
       --bg: #06070d;
@@ -13,6 +16,7 @@
       --amber: #f59e0b;
       --green: #34d399;
       --blue: #38bdf8;
+      --rose: #fb7185;
       --text: #f8fafc;
       --sub: #94a3b8;
     }
@@ -90,17 +94,19 @@
       background: var(--amber);
       box-shadow: 0 0 8px var(--amber);
     }
+
     .container {
       max-width: 1180px;
       margin: 0 auto;
       padding: 28px clamp(16px, 4vw, 40px) 64px;
     }
+
     .case-banner {
       padding: 24px 28px;
       border-radius: 22px;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(18, 20, 30, 0.86) 60%);
       border: 1px solid rgba(245, 158, 11, 0.24);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -139,6 +145,63 @@
       font-size: 12px;
       color: #e2e8f0;
     }
+
+    /* Before vs After & Risk Mitigation */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .impact-card {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .impact-card.is-before {
+      border-color: rgba(251, 113, 133, 0.22);
+      background: linear-gradient(160deg, rgba(251, 113, 133, 0.06), rgba(18, 20, 30, 0.88) 55%);
+    }
+    .impact-card.is-after {
+      border-color: rgba(52, 211, 153, 0.25);
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.07), rgba(18, 20, 30, 0.88) 55%);
+    }
+    .impact-card.is-risk {
+      border-color: rgba(245, 158, 11, 0.28);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.07), rgba(18, 20, 30, 0.88) 55%);
+    }
+    .impact-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 980px;
+      margin-bottom: 10px;
+    }
+    .is-before .impact-badge { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+    .is-after .impact-badge { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .is-risk .impact-badge { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+    .impact-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .impact-list li strong {
+      color: #ffffff;
+    }
+
     .module-switcher {
       display: inline-flex;
       flex-wrap: wrap;
@@ -147,7 +210,7 @@
       border-radius: 980px;
       background: var(--panel);
       border: 1px solid var(--border);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .mod-tab {
       padding: 8px 18px;
@@ -166,6 +229,7 @@
       background: var(--amber);
       color: #05070e;
     }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1.15fr 0.95fr;
@@ -179,6 +243,7 @@
     }
     .panel-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
     .panel-sub { font-size: 13px; color: var(--sub); margin-bottom: 20px; }
+
     .cron-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -193,6 +258,7 @@
     .cron-t { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--amber); }
     .cron-n { font-size: 13.5px; font-weight: 600; margin: 4px 0 2px; }
     .cron-s { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
+
     .wecom-stack {
       display: flex;
       flex-direction: column;
@@ -241,6 +307,10 @@
       color: #a7f3d0;
       line-height: 1.6;
     }
+
+    @media (max-width: 960px) {
+      .impact-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
       .grid-2, .cron-grid { grid-template-columns: 1fr; }
       .module-switcher { border-radius: 18px; }
@@ -252,7 +322,7 @@
 </head>
 <body>
   <header class="app-topbar">
-    <a href="../index.html#apps" class="back-pill">← 返回 Winson 主页</a>
+    <a href="../index.html#apps" class="back-pill">← 返回 WINSON 主页</a>
     <div class="app-brand">
       <span class="app-icon-sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -261,13 +331,14 @@
     </div>
     <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
   </header>
+
   <main class="container">
     <section class="case-banner">
       <div>
         <div class="case-kicker">CASE STUDY · 案例概览</div>
         <h1 class="case-title">企业微信入职建档、转正双向提醒、每日考核与日报调度</h1>
         <p class="case-desc">
-          围绕人事与团队管理中“入职资料难催收、试用期转正节点易遗漏、每日培训难闭环、晚间日报汇总耗时”四大痛点，基于 Node.js 定时调度引擎与企业微信深度集成打造全链路助手。切换下方标签可预览各模块的自动流程与推送卡片示例。
+          围绕人事与团队管理中“入职资料难催收、试用期转正节点易遗漏、每日培训难闭环、晚间日报汇总耗时”四大痛点，基于 Node.js 定时调度引擎与企业微信深度集成打造全链路助手。
         </p>
       </div>
       <div class="case-tags">
@@ -276,20 +347,55 @@
         <span class="case-tag">企业微信集成</span>
       </div>
     </section>
+
+    <!-- BEFORE VS AFTER & RISK CONTROL -->
+    <section class="impact-grid">
+      <div class="impact-card is-before">
+        <span class="impact-badge">改造前 · 人工盯表跟进</span>
+        <div class="impact-title">群里反复催收，节点全靠人工记</div>
+        <ul class="impact-list">
+          <li>• <strong>转正易漏办：</strong>人员一多，试用期满日期全靠 HR 手工翻花名册，稍不留神就临期甚至超期。</li>
+          <li>• <strong>跟进碎片化：</strong>入职证件催交、每日业务抽测与晚间日报分散在多个微信群，难以汇总沉淀。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-after">
+        <span class="impact-badge">改造后 · 企微自动闭环</span>
+        <div class="impact-title">系统按日历巡检，准时触达相关人</div>
+        <ul class="impact-list">
+          <li>• <strong>转正双端自动提醒：</strong>到期前 30/15/7 天自动同步提醒员工本人与 HR，提前启动述职评估。</li>
+          <li>• <strong>全周期在线留痕：</strong>入职资料自动归档，每日 09:00 准时派卷判分，晚间日报自动聚合推送主管。</li>
+        </ul>
+      </div>
+
+      <div class="impact-card is-risk">
+        <span class="impact-badge">堵住的核心风险</span>
+        <div class="impact-title">守住用工合规底线与团队培养闭环</div>
+        <ul class="impact-list">
+          <li>• <strong>规避试用期超期合规风险：</strong>避免因遗漏转正节点导致过期评估、薪资调档延迟等劳动用工隐患。</li>
+          <li>• <strong>杜绝入职档案缺失：</strong>身份资质与制度签收自动核验归档，避免后期审计缺件。</li>
+          <li>• <strong>防止培训流于形式：</strong>每日准时考核并量化薄弱知识点，让主管实时掌握新人成长进度。</li>
+        </ul>
+      </div>
+    </section>
+
     <div class="module-switcher" id="mod-tabs">
       <button type="button" class="mod-tab is-active" data-mod="probation">转正到期双向提醒</button>
       <button type="button" class="mod-tab" data-mod="exam">09:00 每日考核</button>
       <button type="button" class="mod-tab" data-mod="onboard">新员工入职归档</button>
       <button type="button" class="mod-tab" data-mod="daily">晚间日报与调度</button>
     </div>
+
     <div class="grid-2" id="stage-body"></div>
   </main>
-  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       if (typeof window.Lenis === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         new window.Lenis({ autoRaf: true, duration: 1.1 });
       }
+
       const MODULES = {
         probation: {
           leftTitle: '试用期转正节点自动追踪与双向提醒',
@@ -394,8 +500,10 @@
           log: '展示说明：全部定时调度任务按日历规则自动运行，涵盖转正巡检、考评下发与日报汇总，异常实时告警。'
         }
       };
+
       let curMod = 'probation';
       const stageBody = document.getElementById('stage-body');
+
       function render() {
         const m = MODULES[curMod];
         stageBody.innerHTML = `
@@ -415,6 +523,7 @@
                 .join('')}
             </div>
           </div>
+
           <div class="panel">
             <div class="wecom-stack">
               ${m.cardsRight
@@ -443,6 +552,7 @@
           </div>
         `;
       }
+
       document.getElementById('mod-tabs').addEventListener('click', (e) => {
         const btn = e.target.closest('.mod-tab');
         if (!btn) return;
@@ -450,6 +560,7 @@
         document.querySelectorAll('.mod-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
         render();
       });
+
       render();
     });
   </script>
