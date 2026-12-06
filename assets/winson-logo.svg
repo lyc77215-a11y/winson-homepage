@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <defs>
+    <linearGradient id="emblemBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111c36"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="wGrad" x1="14" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="78" y1="16" x2="246" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#emblemBg)" stroke="rgba(56,189,248,0.42)" stroke-width="1.5"/>
+  <path d="M16 21.5L23 43L32 27.5L41 43L48 21.5" stroke="url(#wGrad)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="18.5" r="2.4" fill="#38bdf8"/>
+  <!-- WINSON Wordmark -->
+  <text x="76" y="41" fill="url(#wordGrad)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="26" font-weight="800" letter-spacing="5.5">WINSON</text>
+</svg>
