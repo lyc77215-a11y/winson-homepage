@@ -758,6 +758,7 @@ html.perf-lite .spotlight-card {
 }
 
 .spotlight-card.span-7 { grid-column: span 7; }
+.spotlight-card.span-12 { grid-column: span 12; }
 .spotlight-card.span-5 { grid-column: span 5; }
 
 .spotlight-card::before {
