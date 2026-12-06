@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Next-Gen Real-Time Liquid Mercury WebGL Experience" />
-  <title>WINSON.QD.JE — Liquid Intelligence &amp; Digital Craft</title>
+  <meta name="description" content="游走于算法与美学之间 — 实时液态水银 WebGL 交互作品集与个人独立主页" />
+  <meta name="theme-color" content="#07090e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Winson 个人主页 — winson.qd.je" />
+  <meta property="og:description" content="专注于前沿 Web 交互、AI 原生应用与独立产品研发。实时液态水银奇点引擎驱动。" />
+  <title>Winson 个人主页 — winson.qd.je</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%234f8ff7'/%3E%3Ccircle cx='24' cy='22' r='8' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,7 +19,6 @@
     <canvas id="gl-canvas"></canvas>
     <canvas id="fx-canvas"></canvas>
   </div>
-  <div class="film-grain" aria-hidden="true"></div>
 
   <!-- 2.35:1 Cinema Letterbox Bars -->
   <div class="letterbox letterbox-top" aria-hidden="true"></div>
@@ -33,14 +36,18 @@
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="主导航">
-      <a href="#vision" class="nav-link">核心理念</a>
-      <a href="#craft" class="nav-link">数字造物</a>
-      <a href="#contact" class="nav-link">立即连接</a>
+      <a href="#vision" class="nav-link">关于与实力</a>
+      <a href="#craft" class="nav-link">精选作品</a>
+      <a href="#contact" class="nav-link" data-open-contact="true">联系名片</a>
     </nav>
 
     <div class="nav-actions">
+      <button type="button" class="perf-btn" id="perf-btn" data-mode="auto" title="渲染模式：智能自适应（自动平衡镜面画质与满帧流畅度）">
+        <span class="perf-dot" aria-hidden="true"></span>
+        <span id="perf-btn-label">智能画质</span>
+      </button>
       <button type="button" class="sound-btn" id="sound-btn" title="交互音效：已开启">🔊</button>
-      <a href="#vision" class="nav-cta" id="nav-cta">开启探索 ↓</a>
+      <a href="#contact" class="nav-cta" id="nav-cta" data-open-contact="true">联系我 ✦</a>
     </div>
   </header>
 
@@ -48,15 +55,22 @@
     <!-- SECTION 01: INTERACTIVE FLUID HERO -->
     <section class="hero-section">
       <div class="hero-copy-col">
-        <div class="eyebrow-pill">
-          <span class="eyebrow-dot"></span>
-          <span id="hero-eyebrow-text">LIQUID INTELLIGENCE · NEXT-GEN DIGITAL CRAFT</span>
+        <div class="hero-badges-row">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span id="hero-eyebrow-text">INDEPENDENT CREATOR · DESIGN &amp; ENGINEERING</span>
+          </div>
+          <div class="status-pill" id="live-status-pill">
+            <span class="status-live-dot" aria-hidden="true"></span>
+            <span id="status-pill-text">档期开放</span>
+            <span class="status-time" id="status-local-time"></span>
+          </div>
         </div>
 
         <h1 class="hero-headline" id="hero-headline">BORN TO<br>FLOW.</h1>
-        <p class="hero-cn-subhead" id="hero-cn-sub">液态水银奇点 · 以流动重塑数字边界</p>
+        <p class="hero-cn-subhead" id="hero-cn-sub">游走于算法与美学之间 · 构建有生命力的数字作品</p>
         <p class="hero-desc" id="hero-desc">
-          打破静态网页的冰冷平面。每一次光标掠过都会实时牵引液态金属的引力场；点击或拖拽右侧流体巨核，即刻引爆漫天镜面水珠。
+          专注于前沿 Web 交互、AI 原生应用与独立产品研发。每一次光标掠过都会实时牵引液态金属引力场；点击下方切换水银光谱，或长按引爆漫天镜面水珠。
         </p>
 
         <div class="hero-cta-row">
@@ -65,20 +79,26 @@
             <span id="climax-btn-label">按住 / 点击 · 引爆水珠</span>
             <span>✦</span>
           </button>
-          <a href="#vision" class="secondary-ghost-btn" id="hero-secondary-btn">向下潜入视界 →</a>
+          <a href="#craft" class="secondary-ghost-btn" id="hero-secondary-btn">浏览代表作品 ↓</a>
+        </div>
+
+        <!-- Multi-Spectrum Liquid Metal Switcher -->
+        <div class="spectrum-bar" id="spectrum-bar" aria-label="液态金属光谱切换">
+          <span class="spectrum-label">金属光谱</span>
+          <div class="spectrum-chips" id="spectrum-chips"></div>
         </div>
       </div>
 
       <div class="hero-interactive-zone" id="hero-interactive-zone" title="拖拽或点击触发液态水银散射">
         <div class="interaction-hud">
           <span class="hud-pulse"></span>
-          <span id="hud-hint-text">拖拽右侧水银巨核 或 点击按钮触发流体散射</span>
+          <span id="hud-hint-text">拖拽水银巨核 · 或点击左侧切换不同金属光谱</span>
         </div>
       </div>
 
       <div class="scroll-cue">
         <span class="scroll-line"></span>
-        <span>SCROLL TO DIVE THROUGH</span>
+        <span>SCROLL TO EXPLORE</span>
       </div>
     </section>
 
@@ -87,24 +107,25 @@
       <div class="marquee-track" id="marquee-track"></div>
     </div>
 
-    <!-- SECTION 02: VISION & 3D SPOTLIGHT CARDS -->
+    <!-- SECTION 02: ABOUT & CAPABILITIES BENTO GRID -->
     <section class="content-section" id="vision">
       <div class="section-header reveal-up">
-        <div class="section-kicker" id="vision-kicker">CORE PHILOSOPHY</div>
-        <h2 class="section-title" id="vision-title">不止于视觉惊艳，更是一个实时呼吸的数字世界。</h2>
+        <div class="section-kicker" id="vision-kicker">ABOUT &amp; CAPABILITIES</div>
+        <h2 class="section-title" id="vision-title">审美在线，工程扎实，让每一个想法高速落地。</h2>
         <p class="section-sub" id="vision-sub">
-          向下滚动时，镜头将平滑推进并穿越液态奇点。整站零预制视频负重，毫秒级响应每一次指尖交互。
+          兼具视觉动效审美与全栈工程能力。告别臃肿模板与卡顿特效，用精炼的代码打造一眼难忘的数字体验。
         </p>
       </div>
 
       <div class="bento-grid" id="bento-grid"></div>
     </section>
 
-    <!-- SECTION 03: SELECTED CRAFT / CAPABILITIES -->
+    <!-- SECTION 03: SELECTED WORKS (WITH SPECTRUM PREVIEW & CASE STUDY DRAWER) -->
     <section class="content-section" id="craft">
       <div class="section-header reveal-up">
-        <div class="section-kicker" id="craft-kicker">SELECTED WORKS &amp; CAPABILITIES</div>
-        <h2 class="section-title" id="craft-title">为先锋创意、AI 产品与独立品牌打造标志性入口</h2>
+        <div class="section-kicker" id="craft-kicker">SELECTED WORKS</div>
+        <h2 class="section-title" id="craft-title">精选代表作与实验项目</h2>
+        <p class="section-sub" id="craft-sub">将光标悬停在项目上可预览专属液态金属光谱，点击任意项目展开详细档案。</p>
       </div>
 
       <div class="craft-list" id="craft-list"></div>
@@ -112,15 +133,109 @@
 
     <!-- SECTION 04: DOMAIN PORTAL FOOTER -->
     <footer class="portal-footer" id="contact">
-      <div class="section-kicker" id="footer-kicker">ENTER THE FLOW</div>
+      <div class="section-kicker" id="footer-kicker">READY TO CREATE TOGETHER</div>
       <div class="portal-domain-display js-brand-domain">WINSON.QD.JE</div>
-      <p class="portal-sub" id="footer-sub">准备好开启新的连接了吗？随时与我们取得联系。</p>
-      <a href="mailto:hello@winson.qd.je" class="climax-btn" id="footer-cta">
-        <span id="footer-cta-label">即刻发起对话 ✦</span>
-      </a>
-      <div class="footer-copy" id="footer-copy">© 2026 All Rights Reserved. Powered by Real-Time WebGL.</div>
+      <p class="portal-sub" id="footer-sub">好点子值得配上一流的呈现。点击下方按钮打开我的数字名片，即刻建立连接。</p>
+      <button type="button" class="climax-btn" id="footer-cta" data-open-contact="true">
+        <span id="footer-cta-label">打开个人名片 · 立即联系 ✦</span>
+      </button>
+
+      <div class="footer-social-strip" id="footer-socials"></div>
+      <div class="footer-copy" id="footer-copy">© 2026 Crafted with Real-Time WebGL &amp; Adaptive Engine.</div>
     </footer>
   </main>
+
+  <!-- INTERACTIVE CASE STUDY DRAWER -->
+  <div class="overlay-backdrop" id="case-drawer-backdrop" aria-hidden="true">
+    <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-topbar">
+        <span class="drawer-meta-pill" id="drawer-meta">01 · 2026</span>
+        <button type="button" class="icon-close-btn" id="drawer-close-btn" aria-label="关闭项目详情">✕</button>
+      </div>
+
+      <div class="drawer-scroll-body">
+        <div class="drawer-hero-visual" id="drawer-visual">
+          <div class="drawer-visual-index" id="drawer-visual-index">01</div>
+          <div class="drawer-visual-tag" id="drawer-visual-tag">PROJECT ARCHIVE</div>
+        </div>
+
+        <div class="drawer-role" id="drawer-role">产品设计 &amp; 全栈开发</div>
+        <h3 class="drawer-title" id="drawer-title">项目名称</h3>
+        <p class="drawer-summary" id="drawer-summary"></p>
+
+        <div class="drawer-metrics" id="drawer-metrics"></div>
+
+        <div class="drawer-section-label">核心技术栈</div>
+        <div class="tag-cloud" id="drawer-stack"></div>
+
+        <div class="drawer-actions">
+          <a href="#contact" class="climax-btn drawer-primary-btn" id="drawer-live-btn">
+            <span id="drawer-live-label">访问项目 ↗</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="secondary-ghost-btn" id="drawer-repo-btn" style="display:none;">
+            查看源码 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="drawer-footer-nav">
+        <button type="button" class="drawer-step-btn" id="drawer-prev-btn">← 上一个作品</button>
+        <button type="button" class="drawer-step-btn" id="drawer-next-btn">下一个作品 →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- HOLOGRAPHIC PERSONAL CARD & CONTACT MODAL -->
+  <div class="overlay-backdrop" id="contact-modal-backdrop" aria-hidden="true">
+    <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+      <div class="drawer-topbar">
+        <span class="drawer-meta-pill" id="contact-modal-badge">DIRECT CONNECTION</span>
+        <button type="button" class="icon-close-btn" id="contact-close-btn" aria-label="关闭联系名片">✕</button>
+      </div>
+
+      <h3 class="contact-modal-title" id="contact-modal-title">很高兴认识你，随时聊聊。</h3>
+      <p class="contact-modal-sub" id="contact-modal-sub"></p>
+
+      <div class="contact-cards-grid">
+        <div class="quick-copy-card" id="copy-wechat-card">
+          <div class="copy-card-label">微信 / WeChat</div>
+          <div class="copy-card-val" id="contact-wechat-val">YourWeChat_ID</div>
+          <button type="button" class="copy-action-btn" id="copy-wechat-btn">一键复制微信号</button>
+        </div>
+
+        <div class="quick-copy-card" id="copy-email-card">
+          <div class="copy-card-label">邮箱 / Email</div>
+          <div class="copy-card-val" id="contact-email-val">hello@winson.qd.je</div>
+          <button type="button" class="copy-action-btn" id="copy-email-btn">一键复制邮箱</button>
+        </div>
+      </div>
+
+      <div class="qr-box-wrap" id="contact-qr-wrap" style="display:none;">
+        <img id="contact-qr-img" alt="微信二维码" />
+        <span>微信扫一扫添加好友</span>
+      </div>
+
+      <div class="contact-socials-row" id="contact-modal-socials"></div>
+
+      <form class="quick-msg-form" id="quick-msg-form">
+        <div class="drawer-section-label">或者直接留下一句话</div>
+        <div class="form-row-2">
+          <input type="text" id="msg-name" class="glass-input" placeholder="你的称呼" required />
+          <input type="text" id="msg-contact" class="glass-input" placeholder="你的微信或邮箱" required />
+        </div>
+        <textarea id="msg-body" class="glass-input glass-textarea" rows="3" placeholder="简单聊聊你的项目想法、合作需求或打个招呼..." required></textarea>
+        <div class="form-submit-row">
+          <span class="contact-loc-hint" id="contact-loc-text">中国 · UTC+8</span>
+          <button type="submit" class="climax-btn form-submit-btn">
+            <span id="msg-submit-label">发送留言 ✦</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite"></div>
 
   <script src="site.config.js"></script>
   <script src="shader.js"></script>
