@@ -1,177 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Winson 的个人主页 — 正在建设中" />
-    <link rel="icon" href="data:," />
-    <title>Winson 个人主页</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #ffffff;
-        --ink: #161616;
-        --muted: #6b6b6b;
-        --faint: #9a9a9a;
-        --line: #e8e8e8;
-        --accent: #0f766e;
-        --accent-soft: #ecfdf5;
-        --card: #fafafa;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #111111;
-          --ink: #f2f2f2;
-          --muted: #a3a3a3;
-          --faint: #737373;
-          --line: #262626;
-          --accent: #2dd4bf;
-          --accent-soft: #0a2e2a;
-          --card: #171717;
-        }
-      }
-      * { box-sizing: border-box; }
-      html, body { height: 100%; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        flex-direction: column;
-        min-height: 100dvh;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Next-Gen Real-Time Liquid Mercury WebGL Experience" />
+  <title>WINSON.QD.JE — Liquid Intelligence &amp; Digital Craft</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%234f8ff7'/%3E%3Ccircle cx='24' cy='22' r='8' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-      main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 48px 24px 32px;
-        max-width: 680px;
-        width: 100%;
-        margin: 0 auto;
-      }
+  <!-- Real-Time GPU Liquid Mercury Backdrop -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
 
-      .avatar {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--bg);
-        display: grid;
-        place-items: center;
-        font-family: "Noto Serif SC", "Songti SC", serif;
-        font-weight: 900;
-        font-size: 32px;
-        line-height: 1;
-        margin-bottom: 28px;
-        letter-spacing: 0;
-      }
+  <!-- 2.35:1 Cinema Letterbox Bars -->
+  <div class="letterbox letterbox-top" aria-hidden="true"></div>
+  <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
 
-      h1 {
-        font-family: "Noto Serif SC", "Songti SC", serif;
-        font-weight: 900;
-        font-size: clamp(44px, 11vw, 72px);
-        line-height: 1.05;
-        letter-spacing: 0.02em;
-        margin: 0;
-      }
+  <!-- Magnetic Dual Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-      .domain {
-        margin-top: 14px;
-        font-size: 15px;
-        letter-spacing: 0.14em;
-        color: var(--muted);
-        font-weight: 500;
-      }
+  <!-- Top Navigation -->
+  <header class="top-nav" id="top-nav">
+    <a href="#top" class="brand-mark">
+      <span class="brand-orb"></span>
+      <span class="js-brand-domain">WINSON.QD.JE</span>
+    </a>
 
-      .rule {
-        width: 40px;
-        height: 2px;
-        background: var(--accent);
-        border: 0;
-        margin: 32px 0 24px;
-      }
+    <nav class="nav-links" id="nav-links" aria-label="主导航">
+      <a href="#vision" class="nav-link">核心理念</a>
+      <a href="#craft" class="nav-link">数字造物</a>
+      <a href="#contact" class="nav-link">立即连接</a>
+    </nav>
 
-      .status {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        padding: 8px 14px;
-        border-radius: 999px;
-        min-height: 36px;
-      }
-      .status .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-        flex: none;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .status .dot { animation: pulse 2s ease-in-out infinite; }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.35; }
-        }
-      }
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" id="sound-btn" title="交互音效：已开启">🔊</button>
+      <a href="#vision" class="nav-cta" id="nav-cta">开启探索 ↓</a>
+    </div>
+  </header>
 
-      .lead {
-        margin: 22px 0 0;
-        font-size: 17px;
-        line-height: 1.75;
-        color: var(--ink);
-        max-width: 420px;
-      }
-      .lead-sub {
-        margin: 10px 0 0;
-        font-size: 14px;
-        line-height: 1.7;
-        color: var(--muted);
-        max-width: 420px;
-      }
+  <main id="top">
+    <!-- SECTION 01: INTERACTIVE FLUID HERO -->
+    <section class="hero-section">
+      <div class="hero-copy-col">
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span id="hero-eyebrow-text">LIQUID INTELLIGENCE · NEXT-GEN DIGITAL CRAFT</span>
+        </div>
 
-      footer {
-        padding: 20px 24px calc(20px + env(safe-area-inset-bottom));
-        text-align: center;
-        border-top: 1px solid var(--line);
-        color: var(--faint);
-        font-size: 12.5px;
-        letter-spacing: 0.04em;
-      }
-      footer span { white-space: nowrap; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <div class="avatar" aria-hidden="true">W</div>
-      <h1>Winson</h1>
-      <div class="domain">WINSON.QD.JE</div>
+        <h1 class="hero-headline" id="hero-headline">BORN TO<br>FLOW.</h1>
+        <p class="hero-cn-subhead" id="hero-cn-sub">液态水银奇点 · 以流动重塑数字边界</p>
+        <p class="hero-desc" id="hero-desc">
+          打破静态网页的冰冷平面。每一次光标掠过都会实时牵引液态金属的引力场；点击或拖拽右侧流体巨核，即刻引爆漫天镜面水珠。
+        </p>
 
-      <hr class="rule" />
+        <div class="hero-cta-row">
+          <button type="button" class="climax-btn" id="climax-btn">
+            <div class="climax-charge-fill" id="climax-charge-fill"></div>
+            <span id="climax-btn-label">按住 / 点击 · 引爆水珠</span>
+            <span>✦</span>
+          </button>
+          <a href="#vision" class="secondary-ghost-btn" id="hero-secondary-btn">向下潜入视界 →</a>
+        </div>
+      </div>
 
-      <div class="status"><span class="dot" aria-hidden="true"></span>正在建设中</div>
+      <div class="hero-interactive-zone" id="hero-interactive-zone" title="拖拽或点击触发液态水银散射">
+        <div class="interaction-hud">
+          <span class="hud-pulse"></span>
+          <span id="hud-hint-text">拖拽右侧水银巨核 或 点击按钮触发流体散射</span>
+        </div>
+      </div>
 
-      <p class="lead">你好，我是 Winson。<br />这里是我的个人主页，正在筹备中。</p>
-      <p class="lead-sub">页面还在慢慢完善，之后会在这里放上介绍与联系方式，欢迎稍后再来看看。</p>
-    </main>
+      <div class="scroll-cue">
+        <span class="scroll-line"></span>
+        <span>SCROLL TO DIVE THROUGH</span>
+      </div>
+    </section>
 
-    <footer>
-      <span>© 2026 Winson</span>
-      <span aria-hidden="true"> · </span>
-      <span>winson.qd.je</span>
+    <!-- VELOCITY-REACTIVE KINETIC MARQUEE -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- SECTION 02: VISION & 3D SPOTLIGHT CARDS -->
+    <section class="content-section" id="vision">
+      <div class="section-header reveal-up">
+        <div class="section-kicker" id="vision-kicker">CORE PHILOSOPHY</div>
+        <h2 class="section-title" id="vision-title">不止于视觉惊艳，更是一个实时呼吸的数字世界。</h2>
+        <p class="section-sub" id="vision-sub">
+          向下滚动时，镜头将平滑推进并穿越液态奇点。整站零预制视频负重，毫秒级响应每一次指尖交互。
+        </p>
+      </div>
+
+      <div class="bento-grid" id="bento-grid"></div>
+    </section>
+
+    <!-- SECTION 03: SELECTED CRAFT / CAPABILITIES -->
+    <section class="content-section" id="craft">
+      <div class="section-header reveal-up">
+        <div class="section-kicker" id="craft-kicker">SELECTED WORKS &amp; CAPABILITIES</div>
+        <h2 class="section-title" id="craft-title">为先锋创意、AI 产品与独立品牌打造标志性入口</h2>
+      </div>
+
+      <div class="craft-list" id="craft-list"></div>
+    </section>
+
+    <!-- SECTION 04: DOMAIN PORTAL FOOTER -->
+    <footer class="portal-footer" id="contact">
+      <div class="section-kicker" id="footer-kicker">ENTER THE FLOW</div>
+      <div class="portal-domain-display js-brand-domain">WINSON.QD.JE</div>
+      <p class="portal-sub" id="footer-sub">准备好开启新的连接了吗？随时与我们取得联系。</p>
+      <a href="mailto:hello@winson.qd.je" class="climax-btn" id="footer-cta">
+        <span id="footer-cta-label">即刻发起对话 ✦</span>
+      </a>
+      <div class="footer-copy" id="footer-copy">© 2026 All Rights Reserved. Powered by Real-Time WebGL.</div>
     </footer>
-  </body>
+  </main>
+
+  <script src="site.config.js"></script>
+  <script src="shader.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
