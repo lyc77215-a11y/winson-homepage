@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>门店经营管理系统 — 30 院区口腔经营分析看板案例 | WINSON</title>
+  <title>门店经营管理系统 — 口腔全品类经营分析看板案例 | WINSON</title>
   <link rel="canonical" href="https://winson.qd.je/apps/clinic-bi.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
@@ -101,16 +101,16 @@
     .kpi-val { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
     .kpi-note { font-size: 11.5px; color: var(--violet-light); margin-top: 6px; }
 
-    .bi-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 20px; align-items: start; }
+    .bi-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: start; }
     .panel-box { border-radius: 24px; background: var(--panel); border: 1px solid var(--border); padding: 24px; }
     .panel-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
     .panel-sub { font-size: 12.5px; color: var(--sub); margin-bottom: 20px; }
 
-    .bar-list { display: flex; flex-direction: column; gap: 16px; }
-    .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; font-size: 13px; }
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px; gap: 8px; }
     .bar-name { font-weight: 700; color: #ffffff; }
-    .bar-meta { font-family: ui-monospace, monospace; font-size: 12.5px; color: #cbd5e1; }
-    .bar-track { height: 10px; border-radius: 980px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+    .bar-meta { font-family: ui-monospace, monospace; font-size: 12px; color: #cbd5e1; white-space: nowrap; }
+    .bar-track { height: 9px; border-radius: 980px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 980px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
     .insight-card {
@@ -138,7 +138,7 @@
       <span class="app-icon-sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
       </span>
-      <span>门店经营管理系统 · 30 院区经营结构看板</span>
+      <span>门店经营管理系统 · 口腔全品类经营结构看板</span>
     </div>
     <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
   </header>
@@ -147,14 +147,14 @@
     <section class="case-banner">
       <div>
         <div class="case-kicker">CASE STUDY · 案例概览</div>
-        <h1 class="case-title">对接门诊业务数据，跨 30 个院区一眼看清核心项目分布</h1>
+        <h1 class="case-title">口腔 7 大临床科室诊疗结构聚合与多门店经营分析看板</h1>
         <p class="case-desc">
-          针对口腔门诊原生报表颗粒度碎、管理层难快速洞察门店业务结构的痛点，自研经营分析看板：按种植牙、全口修复、牙冠修复、补牙与根管治疗、正畸、牙周洁牙、拔牙与颌面外科、儿童口腔等八大类目自动归集统计，直观呈现每个院区到底什么项目最多、结构是否健康。
+          针对口腔连锁门店诊疗项目细碎、管理层难快速洞察业务结构的痛点，自研门店经营分析看板：按口腔临床标准划分为种植（含全口修复）、正畸、美学修复、牙体牙髓（补牙/根管）、牙周与洁牙保健、儿童齿科及口腔外科 7 大类目，直观呈现各门店主力项目占比与结构健康度。
         </p>
       </div>
       <div class="case-tags">
-        <span class="case-tag">业务数据赋能</span>
-        <span class="case-tag">30 院区结构对比</span>
+        <span class="case-tag">7 大临床科室</span>
+        <span class="case-tag">多院区横向对比</span>
         <span class="case-tag">经营趋势可视化</span>
       </div>
     </section>
@@ -162,19 +162,19 @@
     <section class="impact-grid">
       <div class="impact-card is-before">
         <span class="impact-badge">改造前 · 经营结构看不清</span>
-        <div class="impact-title">分不清是种牙多、补牙多还是全口多</div>
+        <div class="impact-title">分不清是种牙多、补牙多、正畸多还是儿牙多</div>
         <ul class="impact-list">
-          <li>• <strong>数据沉睡难利用：</strong>30 个院区的诊疗记录分散在系统里，命名口径不一，店长很难手动归类看清全貌。</li>
-          <li>• <strong>经营判断靠直觉：</strong>门店表面看着很忙，却分不清是高价值种植/全口带动，还是基础补牙占满椅位。</li>
+          <li>• <strong>数据分散难归类：</strong>各院区诊疗记录细项繁多且命名口径不一，店长很难手动归纳出完整的科室结构。</li>
+          <li>• <strong>经营判断靠直觉：</strong>门店表面看着很忙，却分不清是高价值种植/正畸/修复带动，还是基础拔牙补牙占满椅位。</li>
         </ul>
       </div>
 
       <div class="impact-card is-after">
         <span class="impact-badge">改造后 · 门店经营管理系统</span>
-        <div class="impact-title">30 院区项目占比一屏掌控</div>
+        <div class="impact-title">7 大临床类目占比一屏掌控</div>
         <ul class="impact-list">
-          <li>• <strong>统一项目分类：</strong>自动归集种植牙、全口修复、牙冠修复、补牙根管、正畸、牙周洁牙、拔牙外科与儿童口腔八大类目占比。</li>
-          <li>• <strong>支撑精准决策：</strong>按院区一键切换对比，直接指导医生排班、耗材备货与营销投放方向。</li>
+          <li>• <strong>统一临床分类：</strong>自动聚合种植、正畸、美学修复、牙体补牙、牙周洁牙、儿童齿科与口腔外科分布占比。</li>
+          <li>• <strong>支撑精准决策：</strong>按门店类型一键切换对比，直接指导医生排班、耗材备货与精准运营方向。</li>
         </ul>
       </div>
 
@@ -182,18 +182,18 @@
         <span class="impact-badge">堵住的核心风险</span>
         <div class="impact-title">避免盲目营销、椅位低效占用与结构失衡</div>
         <ul class="impact-list">
-          <li>• <strong>及时预警高价值下滑：</strong>第一时间发现种植或全口成交走弱，不再等到月底财报出来才察觉。</li>
-          <li>• <strong>防止“虚假忙碌”：</strong>区分基础引流项（补牙/洁牙）与核心项目占比，优化复诊转化路径。</li>
-          <li>• <strong>统一集团分析口径：</strong>30 个院区采用同一套项目归类标准，横向对比真实可信。</li>
+          <li>• <strong>及时预警核心下滑：</strong>第一时间发现种植、正畸或美学修复走弱，不再等到月底财报出来才察觉。</li>
+          <li>• <strong>防止“虚假忙碌”：</strong>区分引流基础项（洁牙/补牙/拔牙）与核心大项占比，优化全生命周期复诊转化。</li>
+          <li>• <strong>统一集团分析口径：</strong>各院区采用同一套临床类目标准，横向对比真实可信。</li>
         </ul>
       </div>
     </section>
 
     <div class="clinic-switcher" id="clinic-tabs">
-      <button type="button" class="clinic-tab is-active" data-clinic="all">全集团 30 院区汇总</button>
+      <button type="button" class="clinic-tab is-active" data-clinic="all">集团整体汇总</button>
       <button type="button" class="clinic-tab" data-clinic="flagship">旗舰院区示例</button>
-      <button type="button" class="clinic-tab" data-clinic="east">社区院区示例</button>
-      <button type="button" class="clinic-tab" data-clinic="west">成长型院区示例</button>
+      <button type="button" class="clinic-tab" data-clinic="community">社区家庭院区示例</button>
+      <button type="button" class="clinic-tab" data-clinic="growth">成长型院区示例</button>
     </div>
 
     <div id="bi-stage"></div>
@@ -209,91 +209,87 @@
       const DATA = {
         all: {
           kpis: [
-            { l: '覆盖分析范围', v: '30 个院区', n: '统一项目大类口径' },
-            { l: '核心贡献首位', v: '种植牙', n: '高客单主力项目（示例）' },
-            { l: '接诊频次首位', v: '补牙 / 基础修复', n: '高频刚需引流入口（示例）' },
-            { l: '重点大项监测', v: '全口 / 正畸', n: '院区差异实时对比' }
+            { l: '覆盖临床品类', v: '7 大科室', n: '种植 / 正畸 / 修复 / 牙周 / 儿牙等' },
+            { l: '核心贡献首位', v: '种植与全口修复', n: '高价值主力项目（示意）' },
+            { l: '高频刚需入口', v: '补牙 / 洁牙 / 口外', n: '全生命周期流量底座（示意）' },
+            { l: '潜力增长板块', v: '美学修复 / 儿牙', n: '家庭复诊与颜值消费驱动' }
           ],
           items: [
-            { name: '种植牙（单颗 / 多颗）', share: 32, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
-            { name: '全口 / 半口修复', share: 17, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
-            { name: '正畸（隐形 / 固定矫治）', share: 15, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
-            { name: '补牙 / 根管（牙体牙髓）', share: 13, color: 'linear-gradient(90deg, #10b981, #34d399)' },
-            { name: '牙冠修复（全瓷冠 / 活动义齿）', share: 8, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
-            { name: '洁牙 / 牙周保健', share: 7, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
-            { name: '拔牙 / 颌面外科（智齿拔除）', share: 5, color: 'linear-gradient(90deg, #ef4444, #fb7185)' },
-            { name: '儿童口腔（涂氟 / 窝沟封闭）', share: 3, color: 'linear-gradient(90deg, #06b6d4, #22d3ee)' }
+            { name: '种植科（单颗 / 多颗 / 全口修复）', share: 32, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
+            { name: '正畸科（隐形 / 固定 / 早期矫治）', share: 18, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
+            { name: '美学修复科（全瓷冠 / 瓷贴面 / 嵌体）', share: 15, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
+            { name: '牙体牙髓科（补牙 / 根管治疗）', share: 12, color: 'linear-gradient(90deg, #10b981, #34d399)' },
+            { name: '牙周与洁牙保健（洁牙 / 龈下刮治）', share: 9, color: 'linear-gradient(90deg, #06b6d4, #38bdf8)' },
+            { name: '儿童齿科（窝沟封闭 / 涂氟 / 乳牙预成冠）', share: 8, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
+            { name: '口腔外科（微创拔牙 / 阻生智齿）', share: 6, color: 'linear-gradient(90deg, #64748b, #94a3b8)' }
           ],
           insights: [
-            { k: '核心结论 · 业务结构', v: '管理层打开看板即可直观分辨当前是「种植牙多」「全口修复多」还是「补牙/洁牙占比高」，告别凭感觉判断。' },
-            { k: '运营价值 · 转化洞察', v: '对比基础高频项目（补牙/洁牙）与高价值项目占比，帮助各院区找准老客复诊与二次咨询的提升空间。' },
-            { k: '数据脱敏说明', v: '本页占比条形图与院区画像均为脱敏演示样例，用于展示系统多维度分析能力。' }
+            { k: '核心结论 · 业务结构', v: '通过 7 大临床科室分布，管理层可一眼分辨各门店是以种植/全口、正畸美学见长，还是以补牙、儿牙和微创拔牙等基础项目为主。' },
+            { k: '运营价值 · 全周期转化', v: '打通基础科室（洁牙、补牙、微创拔牙、儿牙）向高价值科室（种植、正畸、美学贴面）的转化洞察，提升单店椅位产出。' },
+            { k: '数据脱敏说明', v: '本页占比条形图与院区画像均为脱敏示意样例，用于展示系统多维度分析能力。' }
           ]
         },
         flagship: {
           kpis: [
-            { l: '院区特征画像', v: '种植 / 全口驱动', n: '高客单疑难案例集中' },
-            { l: '核心主导项目', v: '种植牙 + 全口', n: '大项目占比领先' },
-            { l: '正畸业务态势', v: '稳步增长', n: '隐形矫治咨询活跃' },
-            { l: '重点关注方向', v: '手术室与专家排班', n: '保障高价值承接效率' }
+            { l: '院区特征画像', v: '种植 / 美学驱动', n: '高客单复杂案例集中' },
+            { l: '核心主导科室', v: '种植 + 美学修复', n: '大项目合计占比领先' },
+            { l: '正畸业务态势', v: '稳步走高', n: '成人隐形矫治需求活跃' },
+            { l: '重点关注方向', v: '专家与手术室排班', n: '保障高价值承接效率' }
           ],
           items: [
-            { name: '种植牙（单颗 / 多颗）', share: 37, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
-            { name: '全口 / 半口修复', share: 20, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
-            { name: '正畸（隐形 / 固定矫治）', share: 15, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
-            { name: '补牙 / 根管（牙体牙髓）', share: 8, color: 'linear-gradient(90deg, #10b981, #34d399)' },
-            { name: '牙冠修复（全瓷冠 / 活动义齿）', share: 8, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
-            { name: '洁牙 / 牙周保健', share: 5, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
-            { name: '拔牙 / 颌面外科（智齿拔除）', share: 4, color: 'linear-gradient(90deg, #ef4444, #fb7185)' },
-            { name: '儿童口腔（涂氟 / 窝沟封闭）', share: 3, color: 'linear-gradient(90deg, #06b6d4, #22d3ee)' }
+            { name: '种植科（单颗 / 多颗 / 全口修复）', share: 38, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
+            { name: '美学修复科（全瓷冠 / 瓷贴面 / 嵌体）', share: 19, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
+            { name: '正畸科（隐形 / 固定 / 早期矫治）', share: 17, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
+            { name: '牙周与洁牙保健（洁牙 / 龈下刮治）', share: 8, color: 'linear-gradient(90deg, #06b6d4, #38bdf8)' },
+            { name: '牙体牙髓科（补牙 / 根管治疗）', share: 8, color: 'linear-gradient(90deg, #10b981, #34d399)' },
+            { name: '口腔外科（微创拔牙 / 阻生智齿）', share: 5, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
+            { name: '儿童齿科（窝沟封闭 / 涂氟 / 乳牙预成冠）', share: 5, color: 'linear-gradient(90deg, #ec4899, #f472b6)' }
           ],
           insights: [
-            { k: '院区画像示例', v: '旗舰院区承接更多全口修复与复杂种植案例，营收高度集中在大项目。' },
-            { k: '管理建议示例', v: '重点保障专家排班与耗材安全库存，持续深化老客口碑转介绍。' }
+            { k: '院区画像示例', v: '旗舰院区承接更多全口种植与前牙美学贴面修复案例，高客单科室占比突出。' },
+            { k: '管理建议示例', v: '重点保障种植手术室排班与技工耗材备货，持续深化老客口碑转介绍。' }
           ]
         },
-        east: {
+        community: {
           kpis: [
-            { l: '院区特征画像', v: '社区综合均衡型', n: '家庭客群复购稳定' },
-            { l: '高频基础项目', v: '补牙 / 洁牙', n: '社区日常刚需充沛' },
-            { l: '潜力增长项目', v: '青少年正畸', n: '家庭客群转化率高' },
-            { l: '重点关注方向', v: '家庭会员与复诊', n: '提升基础客群留存' }
+            { l: '院区特征画像', v: '社区家庭均衡型', n: '一老一小复购稳定' },
+            { l: '特色亮眼科室', v: '儿童齿科 / 正畸', n: '周边亲子家庭客群集中' },
+            { l: '高频基础科室', v: '补牙 / 牙周洁牙', n: '日常护理粘性高' },
+            { l: '重点关注方向', v: '家庭全周期管理', n: '儿牙早矫 + 父母种植' }
           ],
           items: [
-            { name: '种植牙（单颗 / 多颗）', share: 28, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
-            { name: '正畸（隐形 / 固定矫治）', share: 18, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
-            { name: '补牙 / 根管（牙体牙髓）', share: 16, color: 'linear-gradient(90deg, #10b981, #34d399)' },
-            { name: '全口 / 半口修复', share: 12, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
-            { name: '洁牙 / 牙周保健', share: 9, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
-            { name: '牙冠修复（全瓷冠 / 活动义齿）', share: 7, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
-            { name: '拔牙 / 颌面外科（智齿拔除）', share: 5, color: 'linear-gradient(90deg, #ef4444, #fb7185)' },
-            { name: '儿童口腔（涂氟 / 窝沟封闭）', share: 5, color: 'linear-gradient(90deg, #06b6d4, #22d3ee)' }
+            { name: '种植科（单颗 / 多颗 / 全口修复）', share: 26, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
+            { name: '正畸科（隐形 / 固定 / 早期矫治）', share: 21, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
+            { name: '儿童齿科（窝沟封闭 / 涂氟 / 乳牙预成冠）', share: 15, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
+            { name: '牙体牙髓科（补牙 / 根管治疗）', share: 13, color: 'linear-gradient(90deg, #10b981, #34d399)' },
+            { name: '美学修复科（全瓷冠 / 瓷贴面 / 嵌体）', share: 10, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
+            { name: '牙周与洁牙保健（洁牙 / 龈下刮治）', share: 9, color: 'linear-gradient(90deg, #06b6d4, #38bdf8)' },
+            { name: '口腔外科（微创拔牙 / 阻生智齿）', share: 6, color: 'linear-gradient(90deg, #64748b, #94a3b8)' }
           ],
           insights: [
-            { k: '院区画像示例', v: '社区型院区「种牙 + 正畸 + 补牙」分布较为均衡，周边家庭客群基础扎实。' },
-            { k: '管理建议示例', v: '结合社区家庭需求，重点推动青少年正畸与全家定期洁牙护理。' }
+            { k: '院区画像示例', v: '社区家庭院区的儿牙预防、青少年早期矫治与父母种植分布均衡，复诊率表现优异。' },
+            { k: '管理建议示例', v: '围绕“全家口腔档案”运营，用儿牙涂氟/窝沟封闭带动家长牙周维护与修复咨询。' }
           ]
         },
-        west: {
+        growth: {
           kpis: [
             { l: '院区特征画像', v: '基础流量引流型', n: '新客到店量充沛' },
-            { l: '占比偏高项目', v: '补牙 / 洁牙', n: '基础全科椅位占比大' },
-            { l: '核心提升机会', v: '种植 / 全口转化', n: '缺牙老客承接空间大' },
-            { l: '重点关注方向', v: '专家下沉坐诊', n: '联动集团医生资源' }
+            { l: '占比偏高科室', v: '补牙 / 洁牙 / 拔牙', n: '基础全科椅位占比大' },
+            { l: '核心提升机会', v: '种植 / 美学修复', n: '缺牙与根管后修复转化' },
+            { l: '重点关注方向', v: '专家联动坐诊', n: '提升中大项目承接力' }
           ],
           items: [
-            { name: '种植牙（单颗 / 多颗）', share: 26, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
-            { name: '补牙 / 根管（牙体牙髓）', share: 21, color: 'linear-gradient(90deg, #10b981, #34d399)' },
-            { name: '洁牙 / 牙周保健', share: 14, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
-            { name: '正畸（隐形 / 固定矫治）', share: 12, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
-            { name: '全口 / 半口修复', share: 10, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
-            { name: '牙冠修复（全瓷冠 / 活动义齿）', share: 7, color: 'linear-gradient(90deg, #ec4899, #f472b6)' },
-            { name: '拔牙 / 颌面外科（智齿拔除）', share: 6, color: 'linear-gradient(90deg, #ef4444, #fb7185)' },
-            { name: '儿童口腔（涂氟 / 窝沟封闭）', share: 4, color: 'linear-gradient(90deg, #06b6d4, #22d3ee)' }
+            { name: '种植科（单颗 / 多颗 / 全口修复）', share: 24, color: 'linear-gradient(90deg, #a855f7, #38bdf8)' },
+            { name: '牙体牙髓科（补牙 / 根管治疗）', share: 20, color: 'linear-gradient(90deg, #10b981, #34d399)' },
+            { name: '牙周与洁牙保健（洁牙 / 龈下刮治）', share: 15, color: 'linear-gradient(90deg, #06b6d4, #38bdf8)' },
+            { name: '美学修复科（全瓷冠 / 瓷贴面 / 嵌体）', share: 12, color: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
+            { name: '口腔外科（微创拔牙 / 阻生智齿）', share: 11, color: 'linear-gradient(90deg, #64748b, #94a3b8)' },
+            { name: '正畸科（隐形 / 固定 / 早期矫治）', share: 10, color: 'linear-gradient(90deg, #38bdf8, #34d399)' },
+            { name: '儿童齿科（窝沟封闭 / 涂氟 / 乳牙预成冠）', share: 8, color: 'linear-gradient(90deg, #ec4899, #f472b6)' }
           ],
           insights: [
-            { k: '院区画像示例', v: '成长型院区基础补牙与洁牙占比偏高，客流充足但大项目转化仍有提升空间。' },
-            { k: '管理建议示例', v: '通过集团内专家定期坐诊支持，及时承接补牙及拔牙后的缺牙修复需求。' }
+            { k: '院区画像示例', v: '成长型院区补牙、洁牙与智齿拔除等基础客流充沛，但美学修复与种植转化仍有提升空间。' },
+            { k: '管理建议示例', v: '做好根管治疗后的全瓷冠修复跟进，以及拔牙缺牙患者的种植复诊提醒。' }
           ]
         }
       };
@@ -315,8 +311,8 @@
 
           <section class="bi-grid">
             <div class="panel-box">
-              <div class="panel-title">门店诊疗项目结构分布示例</div>
-              <div class="panel-sub">基于门诊业务数据自动归类呈现（模拟占比示意）</div>
+              <div class="panel-title">口腔 7 大临床科室结构分布示例</div>
+              <div class="panel-sub">统一临床类目口径，一眼看清各门店主力项目占比（模拟示意）</div>
               <div class="bar-list">
                 ${d.items.map((it) => `
                   <div>
@@ -325,7 +321,7 @@
                       <span class="bar-meta">示意占比 ${it.share}%</span>
                     </div>
                     <div class="bar-track">
-                      <div class="bar-fill" style="width:${Math.min(100, it.share * 2.1)}%;background:${it.color};"></div>
+                      <div class="bar-fill" style="width:${Math.min(100, it.share * 2.2)}%;background:${it.color};"></div>
                     </div>
                   </div>`).join('')}
               </div>
@@ -333,7 +329,7 @@
 
             <aside class="panel-box">
               <div class="panel-title">经营结构洞察与决策方向</div>
-              <div class="panel-sub">按院区结构自动提炼运营重点</div>
+              <div class="panel-sub">按门店结构自动提炼运营重点</div>
               ${d.insights.map((ins) => `
                 <div class="insight-card">
                   <div class="insight-k">${ins.k}</div>
