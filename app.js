@@ -25,6 +25,25 @@
           </svg>
         </div>`;
     }
+    if (type === 'commission') {
+      return `
+        <div class="app-squircle-icon" style="background:linear-gradient(145deg, #10b981, #059669);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>`;
+    }
+    if (type === 'clinic-bi') {
+      return `
+        <div class="app-squircle-icon" style="background:linear-gradient(145deg, #a855f7, #7c3aed);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M18 17V9"/>
+            <path d="M13 17V5"/>
+            <path d="M8 17v-3"/>
+          </svg>
+        </div>`;
+    }
     return `
       <div class="app-squircle-icon" style="background:linear-gradient(145deg, #f59e0b, #d97706);">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

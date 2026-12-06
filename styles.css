@@ -1032,15 +1032,15 @@ main {
     grid-template-columns: 1fr;
   }
   .macos-dock {
-    height: 54px;
-    gap: 8px;
-    padding: 0 10px;
-    border-radius: 20px;
+    height: 52px;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: 18px;
   }
   .dock-item {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
   .dock-sep {
     display: none;
