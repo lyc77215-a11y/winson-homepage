@@ -1,158 +1,142 @@
 /**
  * ============================================================================
- * 个人独立主页 & 创意作品集全局配置文件
- * (上传 GitHub 后直接修改此文件即可更换你的名字、域名、作品集、微信号与社交链接)
+ * Winson (李蕴成) 个人品牌介绍页 & 作品案例展示全局配置 (v7)
+ * 修改此文件即可自定义个人介绍、导航项、作品案例链接与联系邮箱
  * ============================================================================
  */
 window.SITE_CONFIG = {
-  // 你的域名、个人代号或工作室名称（显示在左上角、网页标题与底部巨幕）
-  brandName: "WINSON.QD.JE",
+  // 站点标识与页面标题
+  brandName: "WINSON",
+  domainLabel: "winson.qd.je",
+  pageTitle: "李蕴成 Winson — 独立软件创造者与数字产品设计",
 
-  // 网页浏览器标签栏标题
-  pageTitle: "Winson 个人主页 — winson.qd.je",
-
-  // 默认性能渲染模式: "auto" (智能稳帧推荐) | "ultra" (极致超采) | "eco" (省电流畅)
-  performanceMode: "auto",
-  // 是否在右上角导航栏显示画质模式切换胶囊
-  showPerfToggle: true,
-
-  // 默认液态水银光谱材质: "chrome" (冰蓝铬银) | "gold" (黑曜流金) | "titanium" (赛博钛紫) | "emerald" (量子翡翠)
-  defaultSpectrum: "chrome",
-
-  // 首屏实时在线状态与本地时区呼吸灯
-  statusBadge: {
-    enabled: true,
-    text: "香港 · 欢迎交流",
-    showLocalTime: true
-  },
-
-  // 首屏水银材质切换器选项
-  spectrumOptions: [
-    { key: "chrome", label: "冰蓝铬银", dot: "#4f8ff7" },
-    { key: "gold", label: "黑曜流金", dot: "#f59e0b" },
-    { key: "titanium", label: "赛博钛紫", dot: "#a855f7" },
-    { key: "emerald", label: "量子翡翠", dot: "#10b981" }
-  ],
-
-  // 顶部导航栏链接
+  // 顶部极简导航（由 app.js 自动渲染）
   navLinks: [
-    { label: "关于我", href: "#vision" },
-    { label: "作品", href: "#craft" }
+    { label: "关于我", href: "#story" },
+    { label: "案例展示", href: "#apps" },
+    { label: "技术底座", href: "#craft" }
   ],
   navCta: {
-    label: "发邮件 ✦",
-    href: "#contact",
+    label: "写信给我",
     openContact: true
   },
 
-  // 首屏 Hero 个人宣言文案
+  // 首屏：聚焦「李蕴成 Winson 本人」的巨幕开场
   hero: {
-    eyebrow: "WINSON · 李蕴成",
-    headline: "BORN TO<br>FLOW.",
-    subheadline: "做 AI 工具与企业微信自动化的独立创造者",
-    description:
-      "这是我的个人主页。首屏这颗水银巨核是实时渲染的，拖一拖、按住它就能引爆水珠。有事直接发邮件找我。",
-    primaryBtn: "按住 / 点击 · 引爆水珠",
-    secondaryBtn: {
-      label: "看看我做过的东西 ↓",
-      href: "#craft"
+    monogram: "WINSON · 李蕴成",
+    headline: "让复杂的世界，<br><span>井然有序地运转。</span>",
+    subtitle:
+      "你好，我是李蕴成（Winson）。一名独立软件创造者，热衷于将繁复的现实业务，亲手打磨成清晰、可靠、顺手的数字产品。",
+    primaryBtn: {
+      label: "浏览作品案例 ↓",
+      href: "#apps"
     },
-    canvasHint: "拖拽水银巨核 · 或点击左侧切换不同金属光谱"
+    secondaryBtn: {
+      label: "关于李蕴成",
+      href: "#story"
+    }
   },
 
-  // 滚轮速度感应跑马灯词汇
-  marqueeWords: [],
-
-  // 第二屏：关于我
-  visionSection: {
-    kicker: "ABOUT",
-    title: "关于我",
-    subtitle: "李蕴成，Winson。喜欢把 AI 和自动化用在真实的工作里，让重复的事自己跑起来。",
-    cards: [
+  // 第二屏：Apple 官网标志性的「随滚轮逐句点亮」个人自述
+  story: {
+    kicker: "PORTRAIT · 关于我",
+    paragraphs: [
+      "真正优秀的软件，从不让人察觉背后的复杂。",
+      "我是李蕴成（Winson）。从底层数据架构、核心核算逻辑到眼前的每一帧交互细节，我习惯独立完成一款产品的全链路构建。",
+      "无论是承载近千人规模的多院区集团薪资核算系统，还是全天候默契流转的员工成长助手——我始终相信，克制的设计与严密的代码，能让每一次日常工作回归从容。"
+    ],
+    pillars: [
       {
-        span: 12,
-        badge: "ABOUT",
-        title: "李蕴成 · Winson",
-        body: "在香港，做 AI 工具与企业微信自动化。喜欢把重复的工作交给程序，让自己有时间做更有意思的东西。这个站就是我的个人名片，上面那颗水银也是我自己做的。",
-        tags: ["AI 工具", "企业微信自动化", "WebGL", "Python", "Node.js"]
-      }
-    ]
-  },
-
-  // 第三屏：做过的东西（真实项目）
-  craftSection: {
-    kicker: "WORKS",
-    title: "做过的东西",
-    subtitle: "不多，都是真的。",
-    items: [
-      {
-        index: "01",
-        tag: "PERSONAL SITE",
-        title: "winson.qd.je — 液态水银个人主页",
-        year: "2026",
-        role: "设计 & 开发",
-        spectrum: "chrome",
-        desc: "这个网站本身。实时 WebGL 水银奇点，可拖拽、可引爆，部署在 Firebase Hosting 上。",
-        summary:
-          "我的个人主页。首屏是一颗实时渲染的液态水银巨核，用 WebGL 距离场光线步进算出来，不是视频。拖动会散成水珠，松手重新聚合，手机上会自动降画质保流畅。代码在 GitHub 上，推送即自动部署。",
-        highlights: [
-          { value: "60 FPS", label: "自适应稳帧" },
-          { value: "0", label: "第三方依赖" },
-          { value: "HTTPS", label: "Firebase 自动部署" }
-        ],
-        stack: ["WebGL", "GLSL", "Firebase Hosting", "GitHub Actions"],
-        image: "",
-        liveUrl: "#top",
-        liveLabel: "你正在看的就是 ↗",
-        repoUrl: "https://github.com/lyc77215-a11y/winson-homepage",
-        linkText: "查看详情 ↗"
+        num: "01",
+        title: "化繁为简的抽象力",
+        desc: "深入理解多岗位、跨部门的真实业务脉络，把高度复杂的规则提炼成清晰稳定的自动化引擎。"
       },
       {
-        index: "02",
-        tag: "WECHAT WORK · 企业微信自动化",
-        title: "员工成长助手",
-        year: "2026",
-        role: "设计 & 开发",
-        spectrum: "gold",
-        desc: "企业微信新员工入职、每日考试与日报系统：入职资料归档、每天 09:00 考试、成绩推送给主管。",
-        summary:
-          "一套企业微信自动化系统：新员工入职跟进与资料归档、每天 09:00 营销考试并把成绩推送给主管、日报汇总同步。三个模块、16 个定时任务，代码与面板都已落地，正在等服务器部署上线。",
-        highlights: [
-          { value: "09:00", label: "每日考试" },
-          { value: "3", label: "入职 / 考试 / 日报" },
-          { value: "16", label: "定时任务" }
-        ],
-        stack: ["Python", "Node.js", "SQLite", "企业微信"],
-        image: "",
-        liveUrl: "#contact",
-        liveLabel: "发邮件聊聊 →",
-        repoUrl: "",
-        linkText: "查看详情 ↗"
+        num: "02",
+        title: "端到端独立交付",
+        desc: "一人贯通需求梳理、数据库建模、后端调度服务与高质感前端界面，沟通零损耗，迭代快而准。"
+      },
+      {
+        num: "03",
+        title: "经得起凝视的细节",
+        desc: "不仅追求计算结果分毫不差，同样在意每一次点击、切换与反馈时的流畅手感与视觉秩序。"
       }
     ]
   },
 
-  // 全息个人名片与快捷联系弹窗配置（修改成你自己的邮箱、微信号和社交链接）
-  contactModal: {
-    badge: "CONTACT",
-    headline: "随时发邮件找我。",
-    subline:
-      "不用加微信，直接发邮件就行，我看到会回。",
-    email: "hello@winson.qd.je",
-    wechat: "",
-    wechatQrImage: "", // 可选：填入微信二维码图片路径（如 "./wechat-qr.png"），不填则自动隐藏二维码框
-    location: "香港 · UTC+8",
-    socials: [],
-    // 可选：填入 Formspree 等免后端表单接收地址（如 "https://formspree.io/f/xxxxxx"）
-    // 留空时点击发送会自动为你整理好内容并支持一键复制或唤起邮件客户端
-    formEndpoint: ""
+  // 第三屏：已落地的独立作品案例展示（点击进入脱敏交互示例）
+  appsSection: {
+    kicker: "SELECTED CASE STUDIES",
+    title: "独立构建的数字产品案例",
+    subtitle: "每一款系统均源于真实业务场景深度打磨。点击卡片即可查看脱敏案例演示与交互细节。",
+    apps: [
+      {
+        id: "payroll-pro",
+        badge: "ENTERPRISE PAYROLL · 集团全自动算薪案例",
+        name: "薪资核算系统",
+        fullName: "口腔集团千人全自动薪资核算平台",
+        tagline: "覆盖近千名医护与行政多院区业绩提成、技工耗材扣减、考勤补贴与社保个税，一键完成全集团自动算薪与工资表生成。",
+        accent: "#38bdf8",
+        accentSecondary: "#34d399",
+        iconType: "payroll",
+        appUrl: "./apps/payroll.html",
+        targetBlank: false,
+        ctaText: "查看案例演示 ↗",
+        metrics: [
+          { val: "986 人", lbl: "单月自动算薪规模" },
+          { val: "6 大序列", lbl: "医护行政规则全覆盖" },
+          { val: "秒级", lbl: "全量算薪出表速度" }
+        ],
+        previewRows: [
+          { left: "正畸 / 种植医师序列", mid: "诊疗流水 × 技工耗材 × 阶梯提成", status: "已核算", ok: true },
+          { left: "全科医护 / 咨询序列", mid: "基础岗薪 + 业绩提成 + 排班津贴", status: "已核算", ok: true },
+          { left: "社保个税与实发出表", mid: "自动计提扣缴并生成全院工资表", status: "可发放", ok: false }
+        ]
+      },
+      {
+        id: "growth-hub",
+        badge: "WORKFLOW SUITE · 组织数字化协同案例",
+        name: "员工成长助手",
+        fullName: "企业微信入职、转正提醒与考核平台",
+        tagline: "无缝衔接企业微信生态，覆盖新员工入职建档、试用期到期双向提醒员工与 HR 办理转正、每日 09:00 考核判分与晚间日报汇总。",
+        accent: "#f59e0b",
+        accentSecondary: "#fde68a",
+        iconType: "growth",
+        appUrl: "./apps/growth.html",
+        targetBlank: false,
+        ctaText: "查看案例演示 ↗",
+        metrics: [
+          { val: "09:00", lbl: "每日准时出题判分" },
+          { val: "双向提醒", lbl: "员工 & HR 转正节点" },
+          { val: "4 合 1", lbl: "入职 · 转正 · 考核 · 日报" }
+        ],
+        previewRows: [
+          { left: "新员工入职与转正提醒", mid: "资料归档 + 转正前双向提醒员工与 HR", status: "运行中", ok: true },
+          { left: "09:00 每日业务考核", mid: "自动派卷、判分并推送主管", status: "准时触发", ok: true },
+          { left: "晚间团队日报中枢", mid: "全员进度聚合与归档同步", status: "运行中", ok: true }
+        ]
+      }
+    ]
   },
 
-  // 底部巨幅域名传送门文案
-  footer: {
-    kicker: "WINSON.QD.JE",
-    subtitle: "这是我的个人主页，首屏的水银是实时渲染的。",
-    ctaLabel: "发邮件联系我 ✦",
-    copyright: "© 2026 Winson · winson.qd.je"
+  // 第四屏：工程与技术底座
+  craftSection: {
+    kicker: "ENGINEERING",
+    title: "纯粹、稳健的技术底座",
+    items: [
+      { title: "Python 薪资与数据引擎", sub: "多源报表清洗 · 复杂薪资规则建模 · 全集团自动算薪出表" },
+      { title: "Node.js 实时任务编排", sub: "高可靠定时调度器 · 转正与考评提醒队列 · 轻量高性能服务" },
+      { title: "企业微信深度集成", sub: "组织架构同步 · 入职转正自动跟进 · 主管实时通知闭环" },
+      { title: "现代原生前端与图形", sub: "零臃肿依赖 · WebGL 实时光影着色器 · 极致响应速度" }
+    ]
+  },
+
+  // 联系方式与底部区
+  contact: {
+    headline: "期待与你交流。",
+    subline: "无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎随时来信，每一封邮件我都会认真回复。",
+    email: "hello@winson.qd.je",
+    github: "https://github.com/lyc77215-a11y/winson-homepage",
+    copyright: "© 2026 李蕴成 Winson · winson.qd.je"
   }
 };

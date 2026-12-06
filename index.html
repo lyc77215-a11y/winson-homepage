@@ -3,220 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="游走于算法与美学之间 — 实时液态水银 WebGL 交互作品集与个人独立主页" />
-  <meta name="theme-color" content="#07090e" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Winson 个人主页 — winson.qd.je" />
-  <meta property="og:description" content="专注于前沿 Web 交互、AI 原生应用与独立产品研发。实时液态水银奇点引擎驱动。" />
-  <title>Winson 个人主页 — winson.qd.je</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%234f8ff7'/%3E%3Ccircle cx='24' cy='22' r='8' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E" />
+  <meta name="description" content="李蕴成 Winson — 独立软件创造者与数字产品设计" />
+  <meta name="theme-color" content="#020308" />
+  <title>李蕴成 Winson — 独立软件创造者与数字产品设计</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070b18'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Real-Time GPU Liquid Mercury Backdrop -->
-  <div class="stage-backdrop" aria-hidden="true">
-    <canvas id="gl-canvas"></canvas>
-    <canvas id="fx-canvas"></canvas>
+  <!-- Radiant Horizon Eclipse & Volumetric Silk Aurora Stage -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <canvas id="aurora-canvas"></canvas>
   </div>
 
-  <!-- 2.35:1 Cinema Letterbox Bars -->
-  <div class="letterbox letterbox-top" aria-hidden="true"></div>
-  <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+  <!-- Top Floating Frosted Glass Header -->
+  <div class="top-nav-wrap">
+    <header class="top-nav" id="top-nav">
+      <a href="#top" class="brand-mark">
+        <span class="brand-spark"></span>
+        <span id="nav-brand-name">WINSON</span>
+        <span class="brand-domain-sub" id="nav-domain-sub">winson.qd.je</span>
+      </a>
 
-  <!-- Magnetic Dual Cursor -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#story" class="nav-link">关于我</a>
+        <a href="#apps" class="nav-link">案例展示</a>
+        <a href="#craft" class="nav-link">技术底座</a>
+      </nav>
 
-  <!-- Top Navigation -->
-  <header class="top-nav" id="top-nav">
-    <a href="#top" class="brand-mark">
-      <span class="brand-orb"></span>
-      <span class="js-brand-domain">WINSON.QD.JE</span>
-    </a>
-
-    <nav class="nav-links" id="nav-links" aria-label="主导航">
-      <a href="#vision" class="nav-link">关于与实力</a>
-      <a href="#craft" class="nav-link">精选作品</a>
-      <a href="#contact" class="nav-link" data-open-contact="true">联系名片</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button type="button" class="perf-btn" id="perf-btn" data-mode="auto" title="渲染模式：智能自适应（自动平衡镜面画质与满帧流畅度）">
-        <span class="perf-dot" aria-hidden="true"></span>
-        <span id="perf-btn-label">智能画质</span>
-      </button>
-      <button type="button" class="sound-btn" id="sound-btn" title="交互音效：已开启">🔊</button>
-      <a href="#contact" class="nav-cta" id="nav-cta" data-open-contact="true">联系我 ✦</a>
-    </div>
-  </header>
+      <button type="button" class="nav-cta" id="nav-cta" data-open-mail="true">写信给我</button>
+    </header>
+  </div>
 
   <main id="top">
-    <!-- SECTION 01: INTERACTIVE FLUID HERO -->
-    <section class="hero-section">
-      <div class="hero-copy-col">
-        <div class="hero-badges-row">
-          <div class="eyebrow-pill">
-            <span class="eyebrow-dot"></span>
-            <span id="hero-eyebrow-text">INDEPENDENT CREATOR · DESIGN &amp; ENGINEERING</span>
-          </div>
-          <div class="status-pill" id="live-status-pill">
-            <span class="status-live-dot" aria-hidden="true"></span>
-            <span id="status-pill-text">档期开放</span>
-            <span class="status-time" id="status-local-time"></span>
-          </div>
-        </div>
-
-        <h1 class="hero-headline" id="hero-headline">BORN TO<br>FLOW.</h1>
-        <p class="hero-cn-subhead" id="hero-cn-sub">游走于算法与美学之间 · 构建有生命力的数字作品</p>
-        <p class="hero-desc" id="hero-desc">
-          专注于前沿 Web 交互、AI 原生应用与独立产品研发。每一次光标掠过都会实时牵引液态金属引力场；点击下方切换水银光谱，或长按引爆漫天镜面水珠。
-        </p>
-
-        <div class="hero-cta-row">
-          <button type="button" class="climax-btn" id="climax-btn">
-            <div class="climax-charge-fill" id="climax-charge-fill"></div>
-            <span id="climax-btn-label">按住 / 点击 · 引爆水珠</span>
-            <span>✦</span>
-          </button>
-          <a href="#craft" class="secondary-ghost-btn" id="hero-secondary-btn">浏览代表作品 ↓</a>
-        </div>
-
-        <!-- Multi-Spectrum Liquid Metal Switcher -->
-        <div class="spectrum-bar" id="spectrum-bar" aria-label="液态金属光谱切换">
-          <span class="spectrum-label">金属光谱</span>
-          <div class="spectrum-chips" id="spectrum-chips"></div>
-        </div>
+    <!-- SECTION 01: PERSONAL INTRO CENTERPIECE STAGE -->
+    <section class="hero-stage">
+      <div class="monogram-badge">
+        <span class="monogram-dot"></span>
+        <span id="hero-monogram">WINSON · 李蕴成</span>
       </div>
 
-      <div class="hero-interactive-zone" id="hero-interactive-zone" title="拖拽或点击触发液态水银散射">
-        <div class="interaction-hud">
-          <span class="hud-pulse"></span>
-          <span id="hud-hint-text">拖拽水银巨核 · 或点击左侧切换不同金属光谱</span>
-        </div>
-      </div>
+      <h1 class="hero-title" id="hero-headline">
+        让复杂的世界，<br><span>井然有序地运转。</span>
+      </h1>
 
-      <div class="scroll-cue">
-        <span class="scroll-line"></span>
-        <span>SCROLL TO EXPLORE</span>
+      <p class="hero-lead" id="hero-subtitle">
+        你好，我是李蕴成（Winson）。一名独立软件创造者，热衷于将繁复的现实业务，亲手打磨成清晰、可靠、顺手的数字产品。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#apps" class="btn-glow-primary" id="hero-primary-btn">浏览作品案例 ↓</a>
+        <a href="#story" class="btn-glass-secondary" id="hero-secondary-btn">关于李蕴成</a>
       </div>
     </section>
 
-    <!-- SECTION 02: ABOUT & CAPABILITIES BENTO GRID -->
-    <section class="content-section" id="vision">
-      <div class="section-header reveal-up">
-        <div class="section-kicker" id="vision-kicker">ABOUT &amp; CAPABILITIES</div>
-        <h2 class="section-title" id="vision-title">审美在线，工程扎实，让每一个想法高速落地。</h2>
-        <p class="section-sub" id="vision-sub">
-          兼具视觉动效审美与全栈工程能力。告别臃肿模板与卡顿特效，用精炼的代码打造一眼难忘的数字体验。
+    <!-- SECTION 02: APPLE SCROLL-ILLUMINATED PERSONAL PORTRAIT -->
+    <section class="content-wrap" id="story">
+      <div class="section-kicker" id="story-kicker">PORTRAIT · 关于我</div>
+      <div class="story-manifesto" id="story-manifesto"></div>
+      <div class="pillars-grid" id="pillars-grid"></div>
+    </section>
+
+    <!-- SECTION 03: CASE STUDIES SHOWCASE -->
+    <section class="content-wrap" id="apps">
+      <div class="section-head-center reveal-up">
+        <div class="section-kicker" id="apps-kicker">SELECTED CASE STUDIES</div>
+        <h2 class="section-display-title" id="apps-title">独立构建的数字产品案例</h2>
+        <p class="section-subcopy" id="apps-subtitle">
+          每一款系统均源于真实业务场景深度打磨。点击卡片即可查看脱敏案例演示与交互细节。
         </p>
       </div>
 
-      <div class="bento-grid" id="bento-grid"></div>
+      <div class="apps-portal-stack" id="apps-portal-stack"></div>
     </section>
 
-    <!-- SECTION 03: SELECTED WORKS (WITH SPECTRUM PREVIEW & CASE STUDY DRAWER) -->
-    <section class="content-section" id="craft">
-      <div class="section-header reveal-up">
-        <div class="section-kicker" id="craft-kicker">SELECTED WORKS</div>
-        <h2 class="section-title" id="craft-title">精选代表作与实验项目</h2>
-        <p class="section-sub" id="craft-sub">将光标悬停在项目上可预览专属液态金属光谱，点击任意项目展开详细档案。</p>
+    <!-- SECTION 04: ENGINEERING FOUNDATION -->
+    <section class="content-wrap" id="craft">
+      <div class="section-head-center reveal-up">
+        <div class="section-kicker" id="craft-kicker">ENGINEERING</div>
+        <h2 class="section-display-title" id="craft-title">纯粹、稳健的技术底座</h2>
       </div>
 
-      <div class="craft-list" id="craft-list"></div>
+      <div class="craft-grid" id="craft-grid"></div>
     </section>
 
-    <!-- SECTION 04: DOMAIN PORTAL FOOTER -->
+    <!-- FOOTER -->
     <footer class="portal-footer" id="contact">
-      <div class="section-kicker" id="footer-kicker">READY TO CREATE TOGETHER</div>
-      <div class="portal-domain-display js-brand-domain">WINSON.QD.JE</div>
-      <p class="portal-sub" id="footer-sub">好点子值得配上一流的呈现。点击下方按钮打开我的数字名片，即刻建立连接。</p>
-      <button type="button" class="climax-btn" id="footer-cta" data-open-contact="true">
-        <span id="footer-cta-label">打开个人名片 · 立即联系 ✦</span>
-      </button>
-
-      <div class="footer-social-strip" id="footer-socials"></div>
-      <div class="footer-copy" id="footer-copy">© 2026 Crafted with Real-Time WebGL &amp; Adaptive Engine.</div>
+      <h2 class="footer-headline" id="footer-headline">期待与你交流。</h2>
+      <p class="footer-sub" id="footer-sub">
+        无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎随时来信，每一封邮件我都会认真回复。
+      </p>
+      <button type="button" class="btn-glow-primary" data-open-mail="true">发邮件联系我</button>
+      <div class="footer-copy" id="footer-copy">© 2026 李蕴成 Winson · winson.qd.je</div>
     </footer>
   </main>
 
-  <!-- INTERACTIVE CASE STUDY DRAWER -->
-  <div class="overlay-backdrop" id="case-drawer-backdrop" aria-hidden="true">
-    <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-topbar">
-        <span class="drawer-meta-pill" id="drawer-meta">01 · 2026</span>
-        <button type="button" class="icon-close-btn" id="drawer-close-btn" aria-label="关闭项目详情">✕</button>
-      </div>
-
-      <div class="drawer-scroll-body">
-        <div class="drawer-hero-visual" id="drawer-visual">
-          <div class="drawer-visual-index" id="drawer-visual-index">01</div>
-          <div class="drawer-visual-tag" id="drawer-visual-tag">PROJECT ARCHIVE</div>
-        </div>
-
-        <div class="drawer-role" id="drawer-role">产品设计 &amp; 全栈开发</div>
-        <h3 class="drawer-title" id="drawer-title">项目名称</h3>
-        <p class="drawer-summary" id="drawer-summary"></p>
-
-        <div class="drawer-metrics" id="drawer-metrics"></div>
-
-        <div class="drawer-section-label">核心技术栈</div>
-        <div class="tag-cloud" id="drawer-stack"></div>
-
-        <div class="drawer-actions">
-          <a href="#contact" class="climax-btn drawer-primary-btn" id="drawer-live-btn">
-            <span id="drawer-live-label">访问项目 ↗</span>
-          </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="secondary-ghost-btn" id="drawer-repo-btn" style="display:none;">
-            查看源码 ↗
-          </a>
-        </div>
-      </div>
-
-      <div class="drawer-footer-nav">
-        <button type="button" class="drawer-step-btn" id="drawer-prev-btn">← 上一个作品</button>
-        <button type="button" class="drawer-step-btn" id="drawer-next-btn">下一个作品 →</button>
-      </div>
-    </aside>
+  <!-- FLOATING MACOS / VISIONOS MAGNETIC DOCK -->
+  <div class="dock-wrap" aria-label="快捷程序坞">
+    <nav class="macos-dock" id="macos-dock">
+      <a href="#top" class="dock-item" aria-label="回到顶部">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="dock-tooltip">个人主页</span>
+      </a>
+      <a href="#story" class="dock-item" aria-label="关于李蕴成">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span class="dock-tooltip">关于李蕴成</span>
+      </a>
+      <div class="dock-sep" aria-hidden="true"></div>
+      <a href="./apps/payroll.html" class="dock-item" id="dock-app-0" aria-label="查看薪资核算系统案例">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+        <span class="dock-tooltip">案例：薪资核算系统</span>
+      </a>
+      <a href="./apps/growth.html" class="dock-item" id="dock-app-1" aria-label="查看员工成长助手案例">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span class="dock-tooltip">案例：员工成长助手</span>
+      </a>
+      <div class="dock-sep" aria-hidden="true"></div>
+      <button type="button" class="dock-item" data-open-mail="true" aria-label="写信给我">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="dock-tooltip">写信给我</span>
+      </button>
+      <a href="https://github.com/lyc77215-a11y/winson-homepage" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-github" aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="dock-tooltip">GitHub</span>
+      </a>
+    </nav>
   </div>
 
-  <!-- HOLOGRAPHIC PERSONAL CARD & CONTACT MODAL -->
-  <div class="overlay-backdrop" id="contact-modal-backdrop" aria-hidden="true">
-    <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-      <div class="drawer-topbar">
-        <span class="drawer-meta-pill" id="contact-modal-badge">DIRECT CONNECTION</span>
-        <button type="button" class="icon-close-btn" id="contact-close-btn" aria-label="关闭联系名片">✕</button>
+  <!-- DIRECT MAIL DIALOG -->
+  <div class="modal-backdrop" id="mail-backdrop" aria-hidden="true">
+    <div class="mail-dialog" role="dialog" aria-modal="true" aria-labelledby="mail-dialog-title">
+      <div class="dialog-head">
+        <span class="dialog-kicker">DIRECT CONTACT</span>
+        <button type="button" class="dialog-close" id="mail-close-btn" aria-label="关闭">✕</button>
       </div>
+      <h3 class="dialog-title" id="mail-dialog-title">期待与你交流。</h3>
+      <p class="dialog-sub" id="mail-dialog-sub"></p>
 
-      <h3 class="contact-modal-title" id="contact-modal-title">很高兴认识你，随时聊聊。</h3>
-      <p class="contact-modal-sub" id="contact-modal-sub"></p>
-
-      <div class="contact-cards-grid">
-          <div class="copy-card-val" id="contact-wechat-val">YourWeChat_ID</div>
-          <button type="button" class="copy-action-btn" id="copy-wechat-btn">一键复制微信号</button>
-        </div>
-
-        <div class="quick-copy-card" id="copy-email-card">
-          <div class="copy-card-label">邮箱 / Email</div>
-          <div class="copy-card-val" id="contact-email-val">hello@winson.qd.je</div>
-          <button type="button" class="copy-action-btn" id="copy-email-btn">一键复制邮箱</button>
+      <div class="email-card-box">
+        <div class="email-addr" id="mail-addr-text">hello@winson.qd.je</div>
+        <div class="email-btn-row">
+          <button type="button" class="btn-glow-primary" id="copy-mail-btn" style="padding:10px 22px;font-size:13.5px;">一键复制邮箱</button>
+          <a href="mailto:hello@winson.qd.je" class="btn-glass-secondary" id="mailto-launch-btn" style="padding:10px 20px;font-size:13.5px;">打开邮件客户端写信 ↗</a>
         </div>
       </div>
-
-      <div class="qr-box-wrap" id="contact-qr-wrap" style="display:none;">
-        <img id="contact-qr-img" alt="微信二维码" />
-        <span>微信扫一扫添加好友</span>
-      </div>
-
-      <div class="contact-socials-row" id="contact-modal-socials"></div>
     </div>
   </div>
 
-  <!-- Toast Feedback -->
-  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite"></div>
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
 
-  <script src="site.config.js"></script>
-  <script src="shader.js"></script>
-  <script src="app.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="site.config.js" defer></script>
+  <script src="aurora.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
